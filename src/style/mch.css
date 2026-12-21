@@ -1,0 +1,376 @@
+/* Every rule is under the plugin's root class, so nothing reaches the host
+   page. Colours are CARE's theme tokens, with fallbacks for the harness. */
+.care-mch-fe {
+  --cm-border: var(--color-border, #e5e7eb);
+  --cm-card: var(--color-card, #fff);
+  --cm-text: var(--color-foreground, #111827);
+  --cm-muted: var(--color-muted-foreground, #6b7280);
+  --cm-grid: var(--color-gray-200, #e5e7eb);
+  --cm-primary: var(--color-primary-600, #059669);
+  --cm-primary-text: var(--color-primary-foreground, #fff);
+  --cm-line: var(--color-blue-600, #2563eb);
+  --cm-ok-bg: var(--color-emerald-50, #ecfdf5);
+  --cm-ok-text: var(--color-emerald-800, #065f46);
+  --cm-warn: var(--color-warning-600, #d97706);
+  --cm-danger: var(--color-danger-600, #dc2626);
+  --cm-danger-bg: var(--color-danger-100, #fee2e2);
+  --cm-danger-text: var(--color-danger-900, #7f1d1d);
+  color: var(--cm-text);
+  font-size: 14px;
+  line-height: 1.5;
+  min-width: 0;
+}
+.care-mch-fe * {
+  box-sizing: border-box;
+}
+.care-mch-fe h3,
+.care-mch-fe h4,
+.care-mch-fe p,
+.care-mch-fe ul,
+.care-mch-fe ol {
+  margin: 0;
+}
+.care-mch-fe ul,
+.care-mch-fe ol {
+  padding: 0;
+  list-style: none;
+}
+.care-mch-fe.cm-frame {
+  border: 1px solid var(--cm-border);
+  border-radius: 12px;
+  background: var(--cm-card);
+  padding: 16px;
+}
+.care-mch-fe .cm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.care-mch-fe .cm-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+.care-mch-fe .cm-subtitle {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.care-mch-fe .cm-actions,
+.care-mch-fe .cm-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.care-mch-fe .cm-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.care-mch-fe .cm-muted {
+  color: var(--cm-muted);
+}
+.care-mch-fe .cm-hint {
+  color: var(--cm-muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+.care-mch-fe .cm-strong {
+  font-weight: 600;
+}
+.care-mch-fe .cm-error {
+  color: var(--cm-danger);
+  font-size: 13px;
+}
+.care-mch-fe a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.care-mch-fe .cm-button {
+  border: 1px solid var(--cm-primary);
+  background: var(--cm-primary);
+  color: var(--cm-primary-text);
+  border-radius: 8px;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.care-mch-fe .cm-button-ghost {
+  background: transparent;
+  color: var(--cm-text);
+  border-color: var(--cm-border);
+}
+.care-mch-fe .cm-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.care-mch-fe input,
+.care-mch-fe select {
+  font: inherit;
+  border: 1px solid var(--cm-border);
+  border-radius: 8px;
+  padding: 5px 8px;
+  background: var(--cm-card);
+  color: var(--cm-text);
+  min-width: 0;
+}
+
+.care-mch-fe .cm-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.care-mch-fe .cm-fact {
+  display: flex;
+  flex-direction: column;
+}
+.care-mch-fe .cm-fact-label {
+  font-size: 12px;
+  color: var(--cm-muted);
+}
+.care-mch-fe .cm-fact-value {
+  font-size: 14px;
+}
+.care-mch-fe .cm-fact-value.cm-strong {
+  font-size: 18px;
+}
+
+.care-mch-fe .cm-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: 6px;
+}
+.care-mch-fe .cm-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--cm-border);
+  border-radius: 8px;
+  padding: 6px 4px;
+  text-align: center;
+}
+.care-mch-fe .cm-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--cm-muted);
+}
+.care-mch-fe .cm-slot-label {
+  font-weight: 600;
+  font-size: 12px;
+}
+.care-mch-fe .cm-slot-state {
+  font-size: 11px;
+  color: var(--cm-muted);
+}
+.care-mch-fe .cm-slot-done .cm-dot {
+  background: var(--cm-primary);
+  border-color: var(--cm-primary);
+}
+.care-mch-fe .cm-slot-missed {
+  border-color: var(--cm-danger);
+}
+.care-mch-fe .cm-slot-missed .cm-dot {
+  border-color: var(--cm-danger);
+}
+.care-mch-fe .cm-slot-missed .cm-slot-state {
+  color: var(--cm-danger);
+}
+.care-mch-fe .cm-slot-due {
+  border-color: var(--cm-warn);
+  border-width: 2px;
+}
+.care-mch-fe .cm-slot-due .cm-dot {
+  border-color: var(--cm-warn);
+}
+.care-mch-fe .cm-slot-due .cm-slot-state {
+  color: var(--cm-warn);
+  font-weight: 600;
+}
+
+.care-mch-fe .cm-banner {
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.care-mch-fe .cm-banner ul {
+  list-style: disc;
+  padding-left: 18px;
+  margin-top: 4px;
+}
+.care-mch-fe .cm-banner-danger {
+  background: var(--cm-danger-bg);
+  color: var(--cm-danger-text);
+}
+.care-mch-fe .cm-banner-ok {
+  background: var(--cm-ok-bg);
+  color: var(--cm-ok-text);
+}
+.care-mch-fe .cm-scroll {
+  overflow-x: auto;
+}
+.care-mch-fe .cm-grid-table {
+  border-collapse: collapse;
+  font-size: 12px;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.care-mch-fe .cm-grid-table th,
+.care-mch-fe .cm-grid-table td {
+  border: 1px solid var(--cm-grid);
+  padding: 4px 6px;
+  text-align: center;
+  white-space: nowrap;
+}
+.care-mch-fe .cm-grid-table th[scope="row"] {
+  text-align: left;
+  font-weight: 500;
+  color: var(--cm-muted);
+}
+.care-mch-fe .cm-alert-cell {
+  background: var(--cm-danger-bg);
+  color: var(--cm-danger-text);
+  font-weight: 600;
+}
+.care-mch-fe .cm-figure {
+  margin: 0;
+}
+.care-mch-fe .cm-svg {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  display: block;
+}
+.care-mch-fe .cm-grid {
+  stroke: var(--cm-grid);
+  stroke-width: 1;
+}
+.care-mch-fe .cm-tick {
+  fill: var(--cm-muted);
+  font-size: 9px;
+}
+.care-mch-fe .cm-line {
+  fill: none;
+  stroke: var(--cm-line);
+  stroke-width: 2;
+}
+.care-mch-fe .cm-point {
+  fill: var(--cm-line);
+}
+.care-mch-fe .cm-point-alert {
+  fill: var(--cm-danger);
+}
+
+.care-mch-fe .cm-people {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.care-mch-fe .cm-person {
+  border: 1px solid var(--cm-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.care-mch-fe .cm-person-head {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.care-mch-fe .cm-role {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.care-mch-fe .cm-role-baby {
+  background: #e0f2fe;
+  color: #075985;
+}
+.care-mch-fe .cm-role-mother {
+  background: #fce7f3;
+  color: #9d174d;
+}
+.care-mch-fe .cm-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px dashed var(--cm-border);
+  border-radius: 10px;
+  padding: 12px;
+}
+.care-mch-fe .cm-form label,
+.care-mch-fe .cm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+.care-mch-fe .cm-matches li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.care-mch-fe.cm-lcg {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.care-mch-fe .cm-fieldset {
+  border: 1px solid var(--cm-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 0;
+}
+.care-mch-fe .cm-fieldset legend {
+  font-weight: 600;
+  font-size: 13px;
+  padding: 0 4px;
+}
+.care-mch-fe .cm-fields {
+  display: grid;
+  gap: 10px 14px;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+}
+.care-mch-fe .cm-field-check {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: center;
+}
+.care-mch-fe .cm-field-alert input,
+.care-mch-fe .cm-field-alert select {
+  border-color: var(--cm-danger);
+  background: var(--cm-danger-bg);
+}
+.care-mch-fe .cm-field-note {
+  color: var(--cm-danger);
+  font-size: 12px;
+}
+.care-mch-fe .cm-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.care-mch-fe .cm-tag {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--cm-border);
+  border-left: 4px solid var(--cm-danger);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+}

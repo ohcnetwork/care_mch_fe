@@ -1,0 +1,3354 @@
+[
+  {
+    "name": "MCH · Antenatal care",
+    "description": "WHO 8-contact ANC model: risk screening, HRP tracking, supplements, birth preparedness.",
+    "status": "active",
+    "template": {
+      "schema_version": 2,
+      "pages": [
+        {
+          "key": "anc_contact",
+          "kind": "custom",
+          "title": "ANC contact",
+          "icon": "heart-pulse",
+          "columns": [
+            {
+              "span": 8,
+              "widgets": [
+                {
+                  "type": "quick_actions"
+                },
+                {
+                  "type": "care_mch_fe.pregnancy_timeline",
+                  "title": "Pregnancy timeline"
+                },
+                {
+                  "type": "vitals",
+                  "title": "Mother's vitals and labs",
+                  "config": {
+                    "rows": [
+                      {
+                        "label": "Systolic BP",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "8480-6",
+                            "display": "Systolic blood pressure"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "mm[Hg]",
+                          "display": "mmHg"
+                        },
+                        "precision": 0,
+                        "qualified_ranges": [
+                          {
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Severe hypertension",
+                                  "highlight": true
+                                },
+                                "min": 160
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Hypertension",
+                                  "highlight": true
+                                },
+                                "min": 140,
+                                "max": 159
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 139
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Diastolic BP",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "8462-4",
+                            "display": "Diastolic blood pressure"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "mm[Hg]",
+                          "display": "mmHg"
+                        },
+                        "precision": 0,
+                        "qualified_ranges": [
+                          {
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Severe hypertension",
+                                  "highlight": true
+                                },
+                                "min": 110
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Hypertension",
+                                  "highlight": true
+                                },
+                                "min": 90,
+                                "max": 109
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 89
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Weight",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "29463-7",
+                            "display": "Body weight"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "kg",
+                          "display": "kg"
+                        },
+                        "precision": 1
+                      },
+                      {
+                        "label": "MUAC",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "56072-2",
+                            "display": "Circumference Mid upper arm"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "cm",
+                          "display": "cm"
+                        },
+                        "precision": 1,
+                        "qualified_ranges": [
+                          {
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Undernourished",
+                                  "highlight": true
+                                },
+                                "max": 22.9
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "min": 23
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Haemoglobin",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "718-7",
+                            "display": "Hemoglobin [Mass/volume] in Blood"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "g/dL",
+                          "display": "g/dL"
+                        },
+                        "precision": 1,
+                        "qualified_ranges": [
+                          {
+                            "title": "Pregnancy (WHO)",
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Severe anaemia",
+                                  "highlight": true
+                                },
+                                "max": 6.9
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Moderate anaemia",
+                                  "highlight": true
+                                },
+                                "min": 7,
+                                "max": 9.9
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Mild anaemia",
+                                  "highlight": true
+                                },
+                                "min": 10,
+                                "max": 10.9
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "min": 11
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Gestational age",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "18185-9",
+                            "display": "Gestational age"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "wk",
+                          "display": "weeks"
+                        },
+                        "precision": 0
+                      },
+                      {
+                        "label": "Fundal height",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "11881-0",
+                            "display": "Uterus Fundal height Tape measure"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "cm",
+                          "display": "cm"
+                        },
+                        "precision": 0
+                      },
+                      {
+                        "label": "Fetal heart rate",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "55283-6",
+                            "display": "Fetal Heart rate"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "/min",
+                          "display": "/min"
+                        },
+                        "precision": 0,
+                        "qualified_ranges": [
+                          {
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Bradycardia",
+                                  "highlight": true
+                                },
+                                "max": 109
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "min": 110,
+                                "max": 160
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Tachycardia",
+                                  "highlight": true
+                                },
+                                "min": 161
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Urine protein",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "20454-5",
+                            "display": "Protein [Presence] in Urine by Test strip"
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Fasting glucose",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "1558-6",
+                            "display": "Fasting glucose [Mass/volume] in Serum or Plasma"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "mg/dL",
+                          "display": "mg/dL"
+                        },
+                        "precision": 0,
+                        "qualified_ranges": [
+                          {
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Diabetes in pregnancy",
+                                  "highlight": true
+                                },
+                                "min": 126
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "GDM range",
+                                  "highlight": true
+                                },
+                                "min": 92,
+                                "max": 125
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 91
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "OGTT 2 h",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "1518-0",
+                            "display": "Glucose [Mass/volume] in Serum or Plasma --2 hours post 75 g glucose PO"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "mg/dL",
+                          "display": "mg/dL"
+                        },
+                        "precision": 0,
+                        "qualified_ranges": [
+                          {
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "GDM (DIPSI ≥140)",
+                                  "highlight": true
+                                },
+                                "min": 140
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 139
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "observation_chart",
+                  "title": "Pregnancy trends",
+                  "config": {
+                    "columns": 2,
+                    "height": 220,
+                    "charts": [
+                      {
+                        "id": "bp",
+                        "title": "Blood pressure",
+                        "type": "range",
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "mm[Hg]",
+                          "display": "mmHg"
+                        },
+                        "series": [
+                          {
+                            "label": "Systolic",
+                            "role": "high",
+                            "codes": [
+                              {
+                                "system": "http://loinc.org",
+                                "code": "8480-6",
+                                "display": "Systolic blood pressure"
+                              }
+                            ],
+                            "qualified_ranges": [
+                              {
+                                "ranges": [
+                                  {
+                                    "interpretation": {
+                                      "display": "Severe hypertension",
+                                      "highlight": true
+                                    },
+                                    "min": 160
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Hypertension",
+                                      "highlight": true
+                                    },
+                                    "min": 140,
+                                    "max": 159
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Normal"
+                                    },
+                                    "max": 139
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "label": "Diastolic",
+                            "role": "low",
+                            "codes": [
+                              {
+                                "system": "http://loinc.org",
+                                "code": "8462-4",
+                                "display": "Diastolic blood pressure"
+                              }
+                            ],
+                            "qualified_ranges": [
+                              {
+                                "ranges": [
+                                  {
+                                    "interpretation": {
+                                      "display": "Severe hypertension",
+                                      "highlight": true
+                                    },
+                                    "min": 110
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Hypertension",
+                                      "highlight": true
+                                    },
+                                    "min": 90,
+                                    "max": 109
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Normal"
+                                    },
+                                    "max": 89
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "hb",
+                        "title": "Haemoglobin",
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "g/dL",
+                          "display": "g/dL"
+                        },
+                        "precision": 1,
+                        "series": [
+                          {
+                            "label": "Hb",
+                            "codes": [
+                              {
+                                "system": "http://loinc.org",
+                                "code": "718-7",
+                                "display": "Hemoglobin [Mass/volume] in Blood"
+                              }
+                            ],
+                            "qualified_ranges": [
+                              {
+                                "title": "Pregnancy (WHO)",
+                                "ranges": [
+                                  {
+                                    "interpretation": {
+                                      "display": "Severe anaemia",
+                                      "highlight": true
+                                    },
+                                    "max": 6.9
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Moderate anaemia",
+                                      "highlight": true
+                                    },
+                                    "min": 7,
+                                    "max": 9.9
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Mild anaemia",
+                                      "highlight": true
+                                    },
+                                    "min": 10,
+                                    "max": 10.9
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Normal"
+                                    },
+                                    "min": 11
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "weight",
+                        "title": "Weight gain",
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "kg",
+                          "display": "kg"
+                        },
+                        "precision": 1,
+                        "series": [
+                          {
+                            "label": "Weight",
+                            "codes": [
+                              {
+                                "system": "http://loinc.org",
+                                "code": "29463-7",
+                                "display": "Body weight"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "fundal",
+                        "title": "Fundal height",
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "cm",
+                          "display": "cm"
+                        },
+                        "series": [
+                          {
+                            "label": "Fundal height",
+                            "codes": [
+                              {
+                                "system": "http://loinc.org",
+                                "code": "11881-0",
+                                "display": "Uterus Fundal height Tape measure"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "ANC contact (WHO DAK)",
+                  "config": {
+                    "questionnaire_slug": "mch-anc-contact"
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Lab results (Hb, glucose, HIV, syphilis)",
+                  "config": {
+                    "questionnaire_slug": "mch-anc-labs"
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "High-risk pregnancy screen",
+                  "config": {
+                    "questionnaire_slug": "mch-anc-hrp-screen",
+                    "include_other_encounters": true
+                  }
+                }
+              ]
+            },
+            {
+              "span": 4,
+              "widgets": [
+                {
+                  "type": "encounter_summary"
+                },
+                {
+                  "type": "care_mch_fe.risk_tags",
+                  "title": "Risk flags"
+                },
+                {
+                  "type": "current_medications",
+                  "title": "Supplements and medicines (IFA/MMS, calcium, aspirin, deworming)",
+                  "config": {
+                    "sources": "both"
+                  }
+                },
+                {
+                  "type": "service_requests",
+                  "title": "Investigations (USG, blood group, HIV/syphilis/HBsAg, OGTT)"
+                },
+                {
+                  "type": "recent_encounters",
+                  "title": "ANC contacts so far (target 8)",
+                  "config": {
+                    "exclude_current": true,
+                    "limit": 8
+                  }
+                },
+                {
+                  "type": "referrals"
+                },
+                {
+                  "type": "allergies"
+                },
+                {
+                  "type": "diagnosis",
+                  "title": "Pregnancy conditions"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "registration",
+          "kind": "custom",
+          "title": "Pregnancy registration",
+          "icon": "clipboard-list",
+          "columns": [
+            {
+              "span": 8,
+              "widgets": [
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Pregnancy registration (LMP, EDD, obstetric history)",
+                  "config": {
+                    "questionnaire_slug": "mch-anc-registration",
+                    "include_other_encounters": true
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Previous pregnancies (G/P/A/L, past C-section, PPH, stillbirth)",
+                  "config": {
+                    "questionnaire_slug": "mch-obstetric-history",
+                    "include_other_encounters": true
+                  }
+                }
+              ]
+            },
+            {
+              "span": 4,
+              "widgets": [
+                {
+                  "type": "care_mch_fe.risk_tags",
+                  "title": "Risk flags"
+                },
+                {
+                  "type": "care_team",
+                  "title": "Continuity team (ASHA / ANM / MO / OBG)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "birth_plan",
+          "kind": "custom",
+          "title": "Birth preparedness",
+          "icon": "map-pin",
+          "columns": [
+            {
+              "span": 8,
+              "widgets": [
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Birth preparedness and complication readiness",
+                  "config": {
+                    "questionnaire_slug": "mch-birth-plan",
+                    "include_other_encounters": true
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Counselling: nutrition, danger signs, family planning, breastfeeding",
+                  "config": {
+                    "questionnaire_slug": "mch-anc-counselling"
+                  }
+                }
+              ]
+            },
+            {
+              "span": 4,
+              "widgets": [
+                {
+                  "type": "referrals",
+                  "title": "Planned facility / referral"
+                },
+                {
+                  "type": "care_team"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "immunizations",
+          "kind": "system"
+        },
+        {
+          "key": "service_requests",
+          "kind": "system"
+        },
+        {
+          "key": "diagnostic_reports",
+          "kind": "system"
+        },
+        {
+          "key": "medicines",
+          "kind": "system"
+        },
+        {
+          "key": "notes",
+          "kind": "system"
+        },
+        {
+          "key": "files",
+          "kind": "system"
+        }
+      ],
+      "history_pages": [
+        {
+          "key": "pregnancy_record",
+          "kind": "custom",
+          "title": "Pregnancy record",
+          "icon": "baby",
+          "columns": [
+            {
+              "span": 8,
+              "widgets": [
+                {
+                  "type": "care_mch_fe.pregnancy_timeline",
+                  "title": "Pregnancy timeline"
+                },
+                {
+                  "type": "observation_chart",
+                  "title": "Pregnancy trends",
+                  "config": {
+                    "columns": 2,
+                    "height": 220,
+                    "charts": [
+                      {
+                        "id": "bp",
+                        "title": "Blood pressure",
+                        "type": "range",
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "mm[Hg]",
+                          "display": "mmHg"
+                        },
+                        "series": [
+                          {
+                            "label": "Systolic",
+                            "role": "high",
+                            "codes": [
+                              {
+                                "system": "http://loinc.org",
+                                "code": "8480-6",
+                                "display": "Systolic blood pressure"
+                              }
+                            ],
+                            "qualified_ranges": [
+                              {
+                                "ranges": [
+                                  {
+                                    "interpretation": {
+                                      "display": "Severe hypertension",
+                                      "highlight": true
+                                    },
+                                    "min": 160
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Hypertension",
+                                      "highlight": true
+                                    },
+                                    "min": 140,
+                                    "max": 159
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Normal"
+                                    },
+                                    "max": 139
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "label": "Diastolic",
+                            "role": "low",
+                            "codes": [
+                              {
+                                "system": "http://loinc.org",
+                                "code": "8462-4",
+                                "display": "Diastolic blood pressure"
+                              }
+                            ],
+                            "qualified_ranges": [
+                              {
+                                "ranges": [
+                                  {
+                                    "interpretation": {
+                                      "display": "Severe hypertension",
+                                      "highlight": true
+                                    },
+                                    "min": 110
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Hypertension",
+                                      "highlight": true
+                                    },
+                                    "min": 90,
+                                    "max": 109
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Normal"
+                                    },
+                                    "max": 89
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "hb",
+                        "title": "Haemoglobin",
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "g/dL",
+                          "display": "g/dL"
+                        },
+                        "precision": 1,
+                        "series": [
+                          {
+                            "label": "Hb",
+                            "codes": [
+                              {
+                                "system": "http://loinc.org",
+                                "code": "718-7",
+                                "display": "Hemoglobin [Mass/volume] in Blood"
+                              }
+                            ],
+                            "qualified_ranges": [
+                              {
+                                "title": "Pregnancy (WHO)",
+                                "ranges": [
+                                  {
+                                    "interpretation": {
+                                      "display": "Severe anaemia",
+                                      "highlight": true
+                                    },
+                                    "max": 6.9
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Moderate anaemia",
+                                      "highlight": true
+                                    },
+                                    "min": 7,
+                                    "max": 9.9
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Mild anaemia",
+                                      "highlight": true
+                                    },
+                                    "min": 10,
+                                    "max": 10.9
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Normal"
+                                    },
+                                    "min": 11
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "weight",
+                        "title": "Weight gain",
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "kg",
+                          "display": "kg"
+                        },
+                        "precision": 1,
+                        "series": [
+                          {
+                            "label": "Weight",
+                            "codes": [
+                              {
+                                "system": "http://loinc.org",
+                                "code": "29463-7",
+                                "display": "Body weight"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "fundal",
+                        "title": "Fundal height",
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "cm",
+                          "display": "cm"
+                        },
+                        "series": [
+                          {
+                            "label": "Fundal height",
+                            "codes": [
+                              {
+                                "system": "http://loinc.org",
+                                "code": "11881-0",
+                                "display": "Uterus Fundal height Tape measure"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "All ANC contacts",
+                  "config": {
+                    "questionnaire_slug": "mch-anc-contact",
+                    "include_other_encounters": true
+                  }
+                }
+              ]
+            },
+            {
+              "span": 4,
+              "widgets": [
+                {
+                  "type": "care_mch_fe.risk_tags",
+                  "title": "Risk flags"
+                },
+                {
+                  "type": "care_mch_fe.mother_baby",
+                  "title": "Mother and baby"
+                },
+                {
+                  "type": "recent_encounters",
+                  "title": "Contacts",
+                  "config": {
+                    "limit": 20
+                  }
+                },
+                {
+                  "type": "current_medications",
+                  "title": "Supplements and medicines (IFA/MMS, calcium, aspirin, deworming)",
+                  "config": {
+                    "sources": "both"
+                  }
+                },
+                {
+                  "type": "diagnosis",
+                  "title": "Conditions"
+                },
+                {
+                  "type": "allergies"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "responses",
+          "kind": "system"
+        },
+        {
+          "key": "diagnostic_reports",
+          "kind": "system"
+        },
+        {
+          "key": "diagnoses",
+          "kind": "system"
+        },
+        {
+          "key": "medications",
+          "kind": "system"
+        },
+        {
+          "key": "immunizations",
+          "kind": "system"
+        },
+        {
+          "key": "allergies",
+          "kind": "system"
+        }
+      ]
+    }
+  },
+  {
+    "name": "MCH · Labour and birth",
+    "description": "WHO Labour Care Guide, PPH early detection (calibrated drape) and E-MOTIVE bundle, essential newborn care.",
+    "status": "active",
+    "template": {
+      "schema_version": 2,
+      "pages": [
+        {
+          "key": "labour",
+          "kind": "custom",
+          "title": "Labour",
+          "icon": "activity",
+          "columns": [
+            {
+              "span": 8,
+              "widgets": [
+                {
+                  "type": "quick_actions"
+                },
+                {
+                  "type": "care_mch_fe.labour_care_guide",
+                  "title": "Labour Care Guide"
+                },
+                {
+                  "type": "observation_chart",
+                  "title": "Fetal heart and BP",
+                  "config": {
+                    "columns": 2,
+                    "height": 200,
+                    "charts": [
+                      {
+                        "id": "fhr",
+                        "title": "Fetal heart rate",
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "/min",
+                          "display": "/min"
+                        },
+                        "yAxis": {
+                          "min": 80,
+                          "max": 200
+                        },
+                        "series": [
+                          {
+                            "label": "FHR",
+                            "codes": [
+                              {
+                                "system": "http://loinc.org",
+                                "code": "55283-6",
+                                "display": "Fetal Heart rate"
+                              }
+                            ],
+                            "qualified_ranges": [
+                              {
+                                "ranges": [
+                                  {
+                                    "interpretation": {
+                                      "display": "Bradycardia",
+                                      "highlight": true
+                                    },
+                                    "max": 109
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Normal"
+                                    },
+                                    "min": 110,
+                                    "max": 160
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Tachycardia",
+                                      "highlight": true
+                                    },
+                                    "min": 161
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "mbp",
+                        "title": "Mother's blood pressure",
+                        "type": "range",
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "mm[Hg]",
+                          "display": "mmHg"
+                        },
+                        "series": [
+                          {
+                            "label": "Systolic",
+                            "role": "high",
+                            "codes": [
+                              {
+                                "system": "http://loinc.org",
+                                "code": "8480-6",
+                                "display": "Systolic blood pressure"
+                              }
+                            ],
+                            "qualified_ranges": [
+                              {
+                                "ranges": [
+                                  {
+                                    "interpretation": {
+                                      "display": "Severe hypertension",
+                                      "highlight": true
+                                    },
+                                    "min": 160
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Hypertension",
+                                      "highlight": true
+                                    },
+                                    "min": 140,
+                                    "max": 159
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Normal"
+                                    },
+                                    "max": 139
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "label": "Diastolic",
+                            "role": "low",
+                            "codes": [
+                              {
+                                "system": "http://loinc.org",
+                                "code": "8462-4",
+                                "display": "Diastolic blood pressure"
+                              }
+                            ],
+                            "qualified_ranges": [
+                              {
+                                "ranges": [
+                                  {
+                                    "interpretation": {
+                                      "display": "Severe hypertension",
+                                      "highlight": true
+                                    },
+                                    "min": 110
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Hypertension",
+                                      "highlight": true
+                                    },
+                                    "min": 90,
+                                    "max": 109
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Normal"
+                                    },
+                                    "max": 89
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "vitals",
+                  "title": "Mother's observations in labour",
+                  "config": {
+                    "rows": [
+                      {
+                        "label": "Systolic BP",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "8480-6",
+                            "display": "Systolic blood pressure"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "mm[Hg]",
+                          "display": "mmHg"
+                        },
+                        "precision": 0,
+                        "qualified_ranges": [
+                          {
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Severe hypertension",
+                                  "highlight": true
+                                },
+                                "min": 160
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Hypertension",
+                                  "highlight": true
+                                },
+                                "min": 140,
+                                "max": 159
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 139
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Diastolic BP",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "8462-4",
+                            "display": "Diastolic blood pressure"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "mm[Hg]",
+                          "display": "mmHg"
+                        },
+                        "precision": 0,
+                        "qualified_ranges": [
+                          {
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Severe hypertension",
+                                  "highlight": true
+                                },
+                                "min": 110
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Hypertension",
+                                  "highlight": true
+                                },
+                                "min": 90,
+                                "max": 109
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 89
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Pulse",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "8867-4",
+                            "display": "Heart rate"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "/min",
+                          "display": "/min"
+                        },
+                        "precision": 0,
+                        "qualified_ranges": [
+                          {
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Tachycardia: shock?",
+                                  "highlight": true
+                                },
+                                "min": 110
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 109
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Temperature",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "8310-5",
+                            "display": "Body temperature"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "Cel",
+                          "display": "°C"
+                        },
+                        "precision": 1,
+                        "qualified_ranges": [
+                          {
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 37.9
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Fever: think sepsis",
+                                  "highlight": true
+                                },
+                                "min": 38
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Fetal heart rate",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "55283-6",
+                            "display": "Fetal Heart rate"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "/min",
+                          "display": "/min"
+                        },
+                        "precision": 0,
+                        "qualified_ranges": [
+                          {
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Bradycardia",
+                                  "highlight": true
+                                },
+                                "max": 109
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "min": 110,
+                                "max": 160
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Tachycardia",
+                                  "highlight": true
+                                },
+                                "min": 161
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Supportive care (companion, mobility, pain relief, fluids)",
+                  "config": {
+                    "questionnaire_slug": "mch-labour-supportive-care"
+                  }
+                }
+              ]
+            },
+            {
+              "span": 4,
+              "widgets": [
+                {
+                  "type": "encounter_summary"
+                },
+                {
+                  "type": "care_mch_fe.risk_tags",
+                  "title": "Risk flags"
+                },
+                {
+                  "type": "care_mch_fe.pregnancy_timeline",
+                  "title": "Pregnancy timeline"
+                },
+                {
+                  "type": "current_medications",
+                  "title": "Uterotonics and labour medicines"
+                },
+                {
+                  "type": "care_team",
+                  "title": "Birth team"
+                },
+                {
+                  "type": "locations"
+                },
+                {
+                  "type": "referrals"
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "ANC summary",
+                  "config": {
+                    "questionnaire_slug": "mch-anc-contact",
+                    "include_other_encounters": true,
+                    "limit": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "birth",
+          "kind": "custom",
+          "title": "Birth and third stage",
+          "icon": "baby",
+          "columns": [
+            {
+              "span": 8,
+              "widgets": [
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Birth record (mode, time, AMTSL, cord clamping)",
+                  "config": {
+                    "questionnaire_slug": "mch-birth-record"
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "PPH: E-MOTIVE bundle checklist",
+                  "config": {
+                    "questionnaire_slug": "mch-pph-emotive"
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Essential newborn care (skin-to-skin, breastfeeding within 1 h, vitamin K)",
+                  "config": {
+                    "questionnaire_slug": "mch-essential-newborn-care"
+                  }
+                }
+              ]
+            },
+            {
+              "span": 4,
+              "widgets": [
+                {
+                  "type": "care_mch_fe.mother_baby",
+                  "title": "Mother and baby"
+                },
+                {
+                  "type": "care_mch_fe.risk_tags",
+                  "title": "Risk flags"
+                },
+                {
+                  "type": "service_requests",
+                  "title": "Blood, labs"
+                },
+                {
+                  "type": "encounter_actions"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "medicines",
+          "kind": "system"
+        },
+        {
+          "key": "service_requests",
+          "kind": "system"
+        },
+        {
+          "key": "notes",
+          "kind": "system"
+        },
+        {
+          "key": "files",
+          "kind": "system"
+        },
+        {
+          "key": "consents",
+          "kind": "system"
+        }
+      ]
+    }
+  },
+  {
+    "name": "MCH · Postnatal care (mother)",
+    "description": "WHO 2022 postnatal care: at least 4 contacts to 6 weeks; PPH, sepsis, hypertension, anaemia, mental health, family planning.",
+    "status": "active",
+    "template": {
+      "schema_version": 2,
+      "pages": [
+        {
+          "key": "pnc",
+          "kind": "custom",
+          "title": "Postnatal contact",
+          "icon": "heart-handshake",
+          "columns": [
+            {
+              "span": 8,
+              "widgets": [
+                {
+                  "type": "quick_actions"
+                },
+                {
+                  "type": "vitals",
+                  "title": "Mother's vitals and screens",
+                  "config": {
+                    "rows": [
+                      {
+                        "label": "Systolic BP",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "8480-6",
+                            "display": "Systolic blood pressure"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "mm[Hg]",
+                          "display": "mmHg"
+                        },
+                        "precision": 0,
+                        "qualified_ranges": [
+                          {
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Severe hypertension",
+                                  "highlight": true
+                                },
+                                "min": 160
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Hypertension",
+                                  "highlight": true
+                                },
+                                "min": 140,
+                                "max": 159
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 139
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Diastolic BP",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "8462-4",
+                            "display": "Diastolic blood pressure"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "mm[Hg]",
+                          "display": "mmHg"
+                        },
+                        "precision": 0,
+                        "qualified_ranges": [
+                          {
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Severe hypertension",
+                                  "highlight": true
+                                },
+                                "min": 110
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Hypertension",
+                                  "highlight": true
+                                },
+                                "min": 90,
+                                "max": 109
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 89
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Temperature",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "8310-5",
+                            "display": "Body temperature"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "Cel",
+                          "display": "°C"
+                        },
+                        "precision": 1,
+                        "qualified_ranges": [
+                          {
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 37.9
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Fever: think sepsis",
+                                  "highlight": true
+                                },
+                                "min": 38
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Pulse",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "8867-4",
+                            "display": "Heart rate"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "/min",
+                          "display": "/min"
+                        },
+                        "precision": 0
+                      },
+                      {
+                        "label": "Haemoglobin",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "718-7",
+                            "display": "Hemoglobin [Mass/volume] in Blood"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "g/dL",
+                          "display": "g/dL"
+                        },
+                        "precision": 1,
+                        "qualified_ranges": [
+                          {
+                            "title": "Postpartum",
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Severe anaemia",
+                                  "highlight": true
+                                },
+                                "max": 7.9
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Moderate anaemia",
+                                  "highlight": true
+                                },
+                                "min": 8,
+                                "max": 10.9
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "min": 11
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "EPDS score",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "71354-5",
+                            "display": "Edinburgh Postnatal Depression Scale [EPDS] total score"
+                          }
+                        ],
+                        "precision": 0,
+                        "qualified_ranges": [
+                          {
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Probable depression: refer",
+                                  "highlight": true
+                                },
+                                "min": 13
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Possible depression: rescreen",
+                                  "highlight": true
+                                },
+                                "min": 10,
+                                "max": 12
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Low"
+                                },
+                                "max": 9
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Postnatal contact: mother (bleeding, involution, perineum, breasts)",
+                  "config": {
+                    "questionnaire_slug": "mch-pnc-mother"
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Mental health screen (EPDS / PHQ-9)",
+                  "config": {
+                    "questionnaire_slug": "mch-pnc-mental-health"
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Family planning counselling and method",
+                  "config": {
+                    "questionnaire_slug": "mch-family-planning"
+                  }
+                }
+              ]
+            },
+            {
+              "span": 4,
+              "widgets": [
+                {
+                  "type": "encounter_summary"
+                },
+                {
+                  "type": "care_mch_fe.risk_tags",
+                  "title": "Risk flags"
+                },
+                {
+                  "type": "care_mch_fe.mother_baby",
+                  "title": "Mother and baby"
+                },
+                {
+                  "type": "care_mch_fe.pregnancy_timeline",
+                  "title": "Pregnancy timeline"
+                },
+                {
+                  "type": "recent_encounters",
+                  "title": "Postnatal contacts (24 h, 48–72 h, 7–14 d, 6 wk)",
+                  "config": {
+                    "exclude_current": true,
+                    "limit": 6
+                  }
+                },
+                {
+                  "type": "current_medications",
+                  "title": "IFA, calcium, contraception"
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Birth record",
+                  "config": {
+                    "questionnaire_slug": "mch-birth-record",
+                    "include_other_encounters": true,
+                    "limit": 1
+                  }
+                },
+                {
+                  "type": "referrals"
+                },
+                {
+                  "type": "diagnosis"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "immunizations",
+          "kind": "system"
+        },
+        {
+          "key": "medicines",
+          "kind": "system"
+        },
+        {
+          "key": "service_requests",
+          "kind": "system"
+        },
+        {
+          "key": "notes",
+          "kind": "system"
+        },
+        {
+          "key": "files",
+          "kind": "system"
+        }
+      ]
+    }
+  },
+  {
+    "name": "MCH · Newborn and KMC",
+    "description": "Postnatal newborn contacts, possible serious bacterial infection (PSBI) signs, jaundice, immediate KMC for preterm/LBW (WHO 2022).",
+    "status": "active",
+    "template": {
+      "schema_version": 2,
+      "pages": [
+        {
+          "key": "newborn",
+          "kind": "custom",
+          "title": "Newborn contact",
+          "icon": "baby",
+          "columns": [
+            {
+              "span": 8,
+              "widgets": [
+                {
+                  "type": "quick_actions"
+                },
+                {
+                  "type": "vitals",
+                  "title": "Newborn vitals",
+                  "config": {
+                    "rows": [
+                      {
+                        "label": "Weight",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "29463-7",
+                            "display": "Body weight"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "kg",
+                          "display": "kg"
+                        },
+                        "precision": 3
+                      },
+                      {
+                        "label": "Temperature",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "8310-5",
+                            "display": "Body temperature"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "Cel",
+                          "display": "°C"
+                        },
+                        "precision": 1,
+                        "qualified_ranges": [
+                          {
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Severe hypothermia",
+                                  "highlight": true
+                                },
+                                "max": 31.9
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Hypothermia",
+                                  "highlight": true
+                                },
+                                "min": 32,
+                                "max": 36.4
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "min": 36.5,
+                                "max": 37.5
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Fever",
+                                  "highlight": true
+                                },
+                                "min": 37.6
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Respiratory rate",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "9279-1",
+                            "display": "Respiratory rate"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "/min",
+                          "display": "/min"
+                        },
+                        "precision": 0,
+                        "qualified_ranges": [
+                          {
+                            "title": "Under 2 months",
+                            "conditions": [
+                              {
+                                "metric": "patient_age",
+                                "operation": "in_range",
+                                "value": {
+                                  "min": 0,
+                                  "max": 59,
+                                  "value_type": "days"
+                                }
+                              }
+                            ],
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Fast breathing",
+                                  "highlight": true
+                                },
+                                "min": 60
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 59
+                              }
+                            ]
+                          },
+                          {
+                            "title": "2–11 months",
+                            "conditions": [
+                              {
+                                "metric": "patient_age",
+                                "operation": "in_range",
+                                "value": {
+                                  "min": 2,
+                                  "max": 11,
+                                  "value_type": "months"
+                                }
+                              }
+                            ],
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Fast breathing",
+                                  "highlight": true
+                                },
+                                "min": 50
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 49
+                              }
+                            ]
+                          },
+                          {
+                            "title": "12–59 months",
+                            "conditions": [
+                              {
+                                "metric": "patient_age",
+                                "operation": "in_range",
+                                "value": {
+                                  "min": 12,
+                                  "max": 59,
+                                  "value_type": "months"
+                                }
+                              }
+                            ],
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Fast breathing",
+                                  "highlight": true
+                                },
+                                "min": 40
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 39
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Heart rate",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "8867-4",
+                            "display": "Heart rate"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "/min",
+                          "display": "/min"
+                        },
+                        "precision": 0,
+                        "qualified_ranges": [
+                          {
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Bradycardia",
+                                  "highlight": true
+                                },
+                                "max": 99
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "min": 100,
+                                "max": 180
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Tachycardia",
+                                  "highlight": true
+                                },
+                                "min": 181
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "SpO2",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "59408-5",
+                            "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "%",
+                          "display": "%"
+                        },
+                        "precision": 0,
+                        "qualified_ranges": [
+                          {
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Hypoxaemia",
+                                  "highlight": true
+                                },
+                                "max": 89
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "min": 90
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Serum bilirubin",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "1975-2",
+                            "display": "Bilirubin.total [Mass/volume] in Serum or Plasma"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "mg/dL",
+                          "display": "mg/dL"
+                        },
+                        "precision": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "care_growth_fe.growth_chart",
+                  "title": "Early growth",
+                  "config": {
+                    "indicators": [
+                      "weight_for_age",
+                      "length_for_age",
+                      "head_circumference_for_age"
+                    ]
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Newborn check: danger signs (PSBI), cord, eyes, skin, jaundice",
+                  "config": {
+                    "questionnaire_slug": "mch-newborn-check"
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Growth measurements",
+                  "config": {
+                    "questionnaire_slug": "mch-growth-measurements"
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Breastfeeding assessment",
+                  "config": {
+                    "questionnaire_slug": "mch-breastfeeding-assessment"
+                  }
+                }
+              ]
+            },
+            {
+              "span": 4,
+              "widgets": [
+                {
+                  "type": "encounter_summary"
+                },
+                {
+                  "type": "care_mch_fe.risk_tags",
+                  "title": "Risk flags"
+                },
+                {
+                  "type": "care_mch_fe.mother_baby",
+                  "title": "Mother and baby"
+                },
+                {
+                  "type": "recent_encounters",
+                  "title": "Newborn contacts",
+                  "config": {
+                    "exclude_current": true,
+                    "limit": 6
+                  }
+                },
+                {
+                  "type": "current_medications",
+                  "title": "Vitamin K, antibiotics, supplements"
+                },
+                {
+                  "type": "referrals",
+                  "title": "SNCU / NBSU referral"
+                },
+                {
+                  "type": "diagnosis"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "kmc",
+          "kind": "custom",
+          "title": "Kangaroo mother care",
+          "icon": "hand-heart",
+          "columns": [
+            {
+              "span": 8,
+              "widgets": [
+                {
+                  "type": "questionnaire_responses",
+                  "title": "KMC session log (hours skin-to-skin, feeds)",
+                  "config": {
+                    "questionnaire_slug": "mch-kmc-log",
+                    "include_other_encounters": true
+                  }
+                },
+                {
+                  "type": "observation_chart",
+                  "title": "Weight and temperature",
+                  "config": {
+                    "columns": 2,
+                    "height": 200,
+                    "charts": [
+                      {
+                        "id": "nbw",
+                        "title": "Daily weight",
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "kg",
+                          "display": "kg"
+                        },
+                        "precision": 3,
+                        "series": [
+                          {
+                            "label": "Weight",
+                            "codes": [
+                              {
+                                "system": "http://loinc.org",
+                                "code": "29463-7",
+                                "display": "Body weight"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "nbt",
+                        "title": "Temperature",
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "Cel",
+                          "display": "°C"
+                        },
+                        "precision": 1,
+                        "series": [
+                          {
+                            "label": "Temp",
+                            "codes": [
+                              {
+                                "system": "http://loinc.org",
+                                "code": "8310-5",
+                                "display": "Body temperature"
+                              }
+                            ],
+                            "qualified_ranges": [
+                              {
+                                "ranges": [
+                                  {
+                                    "interpretation": {
+                                      "display": "Severe hypothermia",
+                                      "highlight": true
+                                    },
+                                    "max": 31.9
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Hypothermia",
+                                      "highlight": true
+                                    },
+                                    "min": 32,
+                                    "max": 36.4
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Normal"
+                                    },
+                                    "min": 36.5,
+                                    "max": 37.5
+                                  },
+                                  {
+                                    "interpretation": {
+                                      "display": "Fever",
+                                      "highlight": true
+                                    },
+                                    "min": 37.6
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "span": 4,
+              "widgets": [
+                {
+                  "type": "care_team",
+                  "title": "KMC providers (mother, father, family)"
+                },
+                {
+                  "type": "locations"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "immunizations",
+          "kind": "system"
+        },
+        {
+          "key": "medicines",
+          "kind": "system"
+        },
+        {
+          "key": "service_requests",
+          "kind": "system"
+        },
+        {
+          "key": "observations",
+          "kind": "system"
+        },
+        {
+          "key": "notes",
+          "kind": "system"
+        },
+        {
+          "key": "files",
+          "kind": "system"
+        }
+      ]
+    }
+  },
+  {
+    "name": "MCH · Well child (0–5 years)",
+    "description": "Growth on WHO curves, wasting/MUAC, development (GSED), feeding, immunization, IMNCI sick-child pathway.",
+    "status": "active",
+    "template": {
+      "schema_version": 2,
+      "pages": [
+        {
+          "key": "well_baby",
+          "kind": "custom",
+          "title": "Well-baby visit",
+          "icon": "baby",
+          "columns": [
+            {
+              "span": 8,
+              "widgets": [
+                {
+                  "type": "care_growth_fe.growth_chart",
+                  "title": "Growth charts",
+                  "config": {
+                    "indicators": [
+                      "weight_for_age",
+                      "length_for_age",
+                      "head_circumference_for_age"
+                    ]
+                  }
+                },
+                {
+                  "type": "vitals",
+                  "title": "Growth measurements and screens",
+                  "config": {
+                    "rows": [
+                      {
+                        "label": "Weight",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "29463-7",
+                            "display": "Body weight"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "kg",
+                          "display": "kg"
+                        },
+                        "precision": 2
+                      },
+                      {
+                        "label": "Length / height",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "8306-3",
+                            "display": "Body height --lying (length)"
+                          },
+                          {
+                            "system": "http://loinc.org",
+                            "code": "8302-2",
+                            "display": "Body height"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "cm",
+                          "display": "cm"
+                        },
+                        "precision": 1
+                      },
+                      {
+                        "label": "Head circumference",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "9843-4",
+                            "display": "Head Occipital-frontal circumference"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "cm",
+                          "display": "cm"
+                        },
+                        "precision": 1
+                      },
+                      {
+                        "label": "MUAC",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "56072-2",
+                            "display": "Circumference Mid upper arm"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "cm",
+                          "display": "cm"
+                        },
+                        "precision": 1,
+                        "qualified_ranges": [
+                          {
+                            "title": "6–59 months (WHO 2023)",
+                            "conditions": [
+                              {
+                                "metric": "patient_age",
+                                "operation": "in_range",
+                                "value": {
+                                  "min": 6,
+                                  "max": 59,
+                                  "value_type": "months"
+                                }
+                              }
+                            ],
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Severe wasting (SAM)",
+                                  "highlight": true
+                                },
+                                "max": 11.4
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Moderate wasting (MAM)",
+                                  "highlight": true
+                                },
+                                "min": 11.5,
+                                "max": 12.4
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "min": 12.5
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Haemoglobin",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "718-7",
+                            "display": "Hemoglobin [Mass/volume] in Blood"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "g/dL",
+                          "display": "g/dL"
+                        },
+                        "precision": 1,
+                        "qualified_ranges": [
+                          {
+                            "title": "6–59 months (WHO)",
+                            "conditions": [
+                              {
+                                "metric": "patient_age",
+                                "operation": "in_range",
+                                "value": {
+                                  "min": 6,
+                                  "max": 59,
+                                  "value_type": "months"
+                                }
+                              }
+                            ],
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Severe anaemia",
+                                  "highlight": true
+                                },
+                                "max": 6.9
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Moderate anaemia",
+                                  "highlight": true
+                                },
+                                "min": 7,
+                                "max": 9.9
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Mild anaemia",
+                                  "highlight": true
+                                },
+                                "min": 10,
+                                "max": 10.9
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "min": 11
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Temperature",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "8310-5",
+                            "display": "Body temperature"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "Cel",
+                          "display": "°C"
+                        },
+                        "precision": 1
+                      },
+                      {
+                        "label": "Respiratory rate",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "9279-1",
+                            "display": "Respiratory rate"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "/min",
+                          "display": "/min"
+                        },
+                        "precision": 0,
+                        "qualified_ranges": [
+                          {
+                            "title": "Under 2 months",
+                            "conditions": [
+                              {
+                                "metric": "patient_age",
+                                "operation": "in_range",
+                                "value": {
+                                  "min": 0,
+                                  "max": 59,
+                                  "value_type": "days"
+                                }
+                              }
+                            ],
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Fast breathing",
+                                  "highlight": true
+                                },
+                                "min": 60
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 59
+                              }
+                            ]
+                          },
+                          {
+                            "title": "2–11 months",
+                            "conditions": [
+                              {
+                                "metric": "patient_age",
+                                "operation": "in_range",
+                                "value": {
+                                  "min": 2,
+                                  "max": 11,
+                                  "value_type": "months"
+                                }
+                              }
+                            ],
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Fast breathing",
+                                  "highlight": true
+                                },
+                                "min": 50
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 49
+                              }
+                            ]
+                          },
+                          {
+                            "title": "12–59 months",
+                            "conditions": [
+                              {
+                                "metric": "patient_age",
+                                "operation": "in_range",
+                                "value": {
+                                  "min": 12,
+                                  "max": 59,
+                                  "value_type": "months"
+                                }
+                              }
+                            ],
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Fast breathing",
+                                  "highlight": true
+                                },
+                                "min": 40
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 39
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Growth measurements",
+                  "config": {
+                    "questionnaire_slug": "mch-growth-measurements"
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Developmental milestones (GSED short form)",
+                  "config": {
+                    "questionnaire_slug": "mch-development-gsed"
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Feeding and nutrition counselling",
+                  "config": {
+                    "questionnaire_slug": "mch-child-feeding"
+                  }
+                }
+              ]
+            },
+            {
+              "span": 4,
+              "widgets": [
+                {
+                  "type": "care_mch_fe.risk_tags",
+                  "title": "Risk flags"
+                },
+                {
+                  "type": "care_mch_fe.mother_baby",
+                  "title": "Mother and baby"
+                },
+                {
+                  "type": "current_medications",
+                  "title": "Supplements (vitamin D/A, iron, ORS-zinc, deworming)",
+                  "config": {
+                    "sources": "both"
+                  }
+                },
+                {
+                  "type": "recent_encounters",
+                  "title": "Visits",
+                  "config": {
+                    "limit": 10
+                  }
+                },
+                {
+                  "type": "allergies"
+                },
+                {
+                  "type": "diagnosis",
+                  "title": "Problems"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "sick_child",
+          "kind": "custom",
+          "title": "Sick child (IMNCI)",
+          "icon": "thermometer",
+          "columns": [
+            {
+              "span": 8,
+              "widgets": [
+                {
+                  "type": "quick_actions"
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "IMNCI assessment: general danger signs, cough, diarrhoea, fever, malnutrition",
+                  "config": {
+                    "questionnaire_slug": "mch-imnci-assessment"
+                  }
+                },
+                {
+                  "type": "vitals",
+                  "title": "Growth measurements and screens",
+                  "config": {
+                    "rows": [
+                      {
+                        "label": "Weight",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "29463-7",
+                            "display": "Body weight"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "kg",
+                          "display": "kg"
+                        },
+                        "precision": 2
+                      },
+                      {
+                        "label": "Length / height",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "8306-3",
+                            "display": "Body height --lying (length)"
+                          },
+                          {
+                            "system": "http://loinc.org",
+                            "code": "8302-2",
+                            "display": "Body height"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "cm",
+                          "display": "cm"
+                        },
+                        "precision": 1
+                      },
+                      {
+                        "label": "Head circumference",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "9843-4",
+                            "display": "Head Occipital-frontal circumference"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "cm",
+                          "display": "cm"
+                        },
+                        "precision": 1
+                      },
+                      {
+                        "label": "MUAC",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "56072-2",
+                            "display": "Circumference Mid upper arm"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "cm",
+                          "display": "cm"
+                        },
+                        "precision": 1,
+                        "qualified_ranges": [
+                          {
+                            "title": "6–59 months (WHO 2023)",
+                            "conditions": [
+                              {
+                                "metric": "patient_age",
+                                "operation": "in_range",
+                                "value": {
+                                  "min": 6,
+                                  "max": 59,
+                                  "value_type": "months"
+                                }
+                              }
+                            ],
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Severe wasting (SAM)",
+                                  "highlight": true
+                                },
+                                "max": 11.4
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Moderate wasting (MAM)",
+                                  "highlight": true
+                                },
+                                "min": 11.5,
+                                "max": 12.4
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "min": 12.5
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Haemoglobin",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "718-7",
+                            "display": "Hemoglobin [Mass/volume] in Blood"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "g/dL",
+                          "display": "g/dL"
+                        },
+                        "precision": 1,
+                        "qualified_ranges": [
+                          {
+                            "title": "6–59 months (WHO)",
+                            "conditions": [
+                              {
+                                "metric": "patient_age",
+                                "operation": "in_range",
+                                "value": {
+                                  "min": 6,
+                                  "max": 59,
+                                  "value_type": "months"
+                                }
+                              }
+                            ],
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Severe anaemia",
+                                  "highlight": true
+                                },
+                                "max": 6.9
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Moderate anaemia",
+                                  "highlight": true
+                                },
+                                "min": 7,
+                                "max": 9.9
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Mild anaemia",
+                                  "highlight": true
+                                },
+                                "min": 10,
+                                "max": 10.9
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "min": 11
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Temperature",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "8310-5",
+                            "display": "Body temperature"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "Cel",
+                          "display": "°C"
+                        },
+                        "precision": 1
+                      },
+                      {
+                        "label": "Respiratory rate",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "9279-1",
+                            "display": "Respiratory rate"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "/min",
+                          "display": "/min"
+                        },
+                        "precision": 0,
+                        "qualified_ranges": [
+                          {
+                            "title": "Under 2 months",
+                            "conditions": [
+                              {
+                                "metric": "patient_age",
+                                "operation": "in_range",
+                                "value": {
+                                  "min": 0,
+                                  "max": 59,
+                                  "value_type": "days"
+                                }
+                              }
+                            ],
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Fast breathing",
+                                  "highlight": true
+                                },
+                                "min": 60
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 59
+                              }
+                            ]
+                          },
+                          {
+                            "title": "2–11 months",
+                            "conditions": [
+                              {
+                                "metric": "patient_age",
+                                "operation": "in_range",
+                                "value": {
+                                  "min": 2,
+                                  "max": 11,
+                                  "value_type": "months"
+                                }
+                              }
+                            ],
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Fast breathing",
+                                  "highlight": true
+                                },
+                                "min": 50
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 49
+                              }
+                            ]
+                          },
+                          {
+                            "title": "12–59 months",
+                            "conditions": [
+                              {
+                                "metric": "patient_age",
+                                "operation": "in_range",
+                                "value": {
+                                  "min": 12,
+                                  "max": 59,
+                                  "value_type": "months"
+                                }
+                              }
+                            ],
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Fast breathing",
+                                  "highlight": true
+                                },
+                                "min": 40
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "max": 39
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "span": 4,
+              "widgets": [
+                {
+                  "type": "care_mch_fe.risk_tags",
+                  "title": "Risk flags"
+                },
+                {
+                  "type": "current_medications",
+                  "title": "Treatment (ORS-zinc, amoxicillin, antimalarial)"
+                },
+                {
+                  "type": "referrals",
+                  "title": "Urgent referral"
+                },
+                {
+                  "type": "service_requests"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "nutrition",
+          "kind": "custom",
+          "title": "Nutrition (wasting)",
+          "icon": "apple",
+          "columns": [
+            {
+              "span": 8,
+              "widgets": [
+                {
+                  "type": "care_growth_fe.growth_chart",
+                  "title": "Weight and BMI",
+                  "config": {
+                    "indicators": [
+                      "weight_for_age",
+                      "bmi_for_age"
+                    ]
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Wasting / nutritional oedema assessment and appetite test",
+                  "config": {
+                    "questionnaire_slug": "mch-wasting-assessment"
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Outpatient therapeutic feeding follow-up",
+                  "config": {
+                    "questionnaire_slug": "mch-otp-followup",
+                    "include_other_encounters": true
+                  }
+                }
+              ]
+            },
+            {
+              "span": 4,
+              "widgets": [
+                {
+                  "type": "vitals",
+                  "title": "MUAC",
+                  "config": {
+                    "rows": [
+                      {
+                        "label": "MUAC",
+                        "codes": [
+                          {
+                            "system": "http://loinc.org",
+                            "code": "56072-2",
+                            "display": "Circumference Mid upper arm"
+                          }
+                        ],
+                        "unit": {
+                          "system": "http://unitsofmeasure.org",
+                          "code": "cm",
+                          "display": "cm"
+                        },
+                        "precision": 1,
+                        "qualified_ranges": [
+                          {
+                            "title": "6–59 months (WHO 2023)",
+                            "conditions": [
+                              {
+                                "metric": "patient_age",
+                                "operation": "in_range",
+                                "value": {
+                                  "min": 6,
+                                  "max": 59,
+                                  "value_type": "months"
+                                }
+                              }
+                            ],
+                            "ranges": [
+                              {
+                                "interpretation": {
+                                  "display": "Severe wasting (SAM)",
+                                  "highlight": true
+                                },
+                                "max": 11.4
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Moderate wasting (MAM)",
+                                  "highlight": true
+                                },
+                                "min": 11.5,
+                                "max": 12.4
+                              },
+                              {
+                                "interpretation": {
+                                  "display": "Normal"
+                                },
+                                "min": 12.5
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "current_medications",
+                  "title": "Supplements (vitamin D/A, iron, ORS-zinc, deworming)",
+                  "config": {
+                    "sources": "both"
+                  }
+                },
+                {
+                  "type": "referrals",
+                  "title": "NRC referral"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "immunizations",
+          "kind": "system"
+        },
+        {
+          "key": "observations",
+          "kind": "system"
+        },
+        {
+          "key": "medicines",
+          "kind": "system"
+        },
+        {
+          "key": "notes",
+          "kind": "system"
+        },
+        {
+          "key": "files",
+          "kind": "system"
+        }
+      ],
+      "history_pages": [
+        {
+          "key": "child_record",
+          "kind": "custom",
+          "title": "Child health record",
+          "icon": "baby",
+          "columns": [
+            {
+              "span": 8,
+              "widgets": [
+                {
+                  "type": "care_growth_fe.growth_chart",
+                  "title": "Growth since birth"
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Development over time",
+                  "config": {
+                    "questionnaire_slug": "mch-development-gsed",
+                    "include_other_encounters": true
+                  }
+                }
+              ]
+            },
+            {
+              "span": 4,
+              "widgets": [
+                {
+                  "type": "care_mch_fe.mother_baby",
+                  "title": "Mother and baby"
+                },
+                {
+                  "type": "care_mch_fe.risk_tags",
+                  "title": "Risk flags"
+                },
+                {
+                  "type": "recent_encounters",
+                  "title": "Visits",
+                  "config": {
+                    "limit": 20
+                  }
+                },
+                {
+                  "type": "current_medications",
+                  "title": "Supplements (vitamin D/A, iron, ORS-zinc, deworming)",
+                  "config": {
+                    "sources": "both"
+                  }
+                },
+                {
+                  "type": "diagnosis"
+                },
+                {
+                  "type": "allergies"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "immunizations",
+          "kind": "system"
+        },
+        {
+          "key": "responses",
+          "kind": "system"
+        },
+        {
+          "key": "diagnoses",
+          "kind": "system"
+        },
+        {
+          "key": "medications",
+          "kind": "system"
+        },
+        {
+          "key": "allergies",
+          "kind": "system"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,343 @@
+{
+  "labour_care_guide": [
+    {
+      "link_id": "lcg_time",
+      "text": "Time of assessment",
+      "type": "dateTime",
+      "required": true
+    },
+    {
+      "link_id": "companion",
+      "text": "Companion present",
+      "type": "boolean"
+    },
+    {
+      "link_id": "pain_relief",
+      "text": "Pain relief given",
+      "type": "boolean"
+    },
+    {
+      "link_id": "oral_fluid",
+      "text": "Oral fluids taken",
+      "type": "boolean"
+    },
+    {
+      "link_id": "posture",
+      "text": "Posture",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Upright / mobile"
+        },
+        {
+          "value": "Supine"
+        }
+      ]
+    },
+    {
+      "link_id": "fhr",
+      "text": "Baseline fetal heart rate",
+      "type": "decimal",
+      "required": true,
+      "code": {
+        "system": "http://loinc.org",
+        "code": "55283-6",
+        "display": "Fetal Heart rate"
+      },
+      "unit": {
+        "system": "http://unitsofmeasure.org",
+        "code": "/min",
+        "display": "/min"
+      },
+      "is_observation": true,
+      "collect_time": true
+    },
+    {
+      "link_id": "fhr_deceleration",
+      "text": "FHR deceleration",
+      "type": "choice",
+      "required": true,
+      "answer_option": [
+        {
+          "value": "None"
+        },
+        {
+          "value": "Early"
+        },
+        {
+          "value": "Variable"
+        },
+        {
+          "value": "Late"
+        }
+      ]
+    },
+    {
+      "link_id": "amniotic_fluid",
+      "text": "Amniotic fluid",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Intact"
+        },
+        {
+          "value": "Clear"
+        },
+        {
+          "value": "Meconium"
+        },
+        {
+          "value": "Blood-stained"
+        }
+      ]
+    },
+    {
+      "link_id": "fetal_position",
+      "text": "Fetal position",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Occiput anterior"
+        },
+        {
+          "value": "Occiput posterior"
+        },
+        {
+          "value": "Occiput transverse"
+        }
+      ]
+    },
+    {
+      "link_id": "caput",
+      "text": "Caput",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0"
+        },
+        {
+          "value": "+"
+        },
+        {
+          "value": "++"
+        },
+        {
+          "value": "+++"
+        }
+      ]
+    },
+    {
+      "link_id": "moulding",
+      "text": "Moulding",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "0"
+        },
+        {
+          "value": "+"
+        },
+        {
+          "value": "++"
+        },
+        {
+          "value": "+++"
+        }
+      ]
+    },
+    {
+      "link_id": "pulse",
+      "text": "Pulse",
+      "type": "decimal",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "8867-4",
+        "display": "Heart rate"
+      },
+      "unit": {
+        "system": "http://unitsofmeasure.org",
+        "code": "/min",
+        "display": "/min"
+      },
+      "is_observation": true,
+      "collect_time": true
+    },
+    {
+      "link_id": "sbp",
+      "text": "Systolic BP",
+      "type": "decimal",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "8480-6",
+        "display": "Systolic blood pressure"
+      },
+      "unit": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]",
+        "display": "mmHg"
+      },
+      "is_observation": true,
+      "collect_time": true
+    },
+    {
+      "link_id": "dbp",
+      "text": "Diastolic BP",
+      "type": "decimal",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "8462-4",
+        "display": "Diastolic blood pressure"
+      },
+      "unit": {
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]",
+        "display": "mmHg"
+      },
+      "is_observation": true,
+      "collect_time": true
+    },
+    {
+      "link_id": "temperature",
+      "text": "Temperature",
+      "type": "decimal",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "8310-5",
+        "display": "Body temperature"
+      },
+      "unit": {
+        "system": "http://unitsofmeasure.org",
+        "code": "Cel",
+        "display": "°C"
+      },
+      "is_observation": true,
+      "collect_time": true
+    },
+    {
+      "link_id": "urine_protein",
+      "text": "Urine protein",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "Nil"
+        },
+        {
+          "value": "Trace"
+        },
+        {
+          "value": "1+"
+        },
+        {
+          "value": "2+"
+        },
+        {
+          "value": "3+"
+        }
+      ]
+    },
+    {
+      "link_id": "contractions_10min",
+      "text": "Contractions per 10 minutes",
+      "type": "integer"
+    },
+    {
+      "link_id": "contraction_duration",
+      "text": "Contraction duration (seconds)",
+      "type": "integer"
+    },
+    {
+      "link_id": "cervix_cm",
+      "text": "Cervical dilatation (cm)",
+      "type": "integer"
+    },
+    {
+      "link_id": "descent",
+      "text": "Descent (fifths palpable)",
+      "type": "choice",
+      "answer_option": [
+        {
+          "value": "5/5"
+        },
+        {
+          "value": "4/5"
+        },
+        {
+          "value": "3/5"
+        },
+        {
+          "value": "2/5"
+        },
+        {
+          "value": "1/5"
+        },
+        {
+          "value": "0/5"
+        }
+      ]
+    },
+    {
+      "link_id": "oxytocin",
+      "text": "Oxytocin (U/L, drops/min)",
+      "type": "string"
+    },
+    {
+      "link_id": "medicine",
+      "text": "Other medicine",
+      "type": "string"
+    },
+    {
+      "link_id": "assessment",
+      "text": "Assessment",
+      "type": "choice",
+      "required": true,
+      "answer_option": [
+        {
+          "value": "Normal progress"
+        },
+        {
+          "value": "Alert: needs action"
+        },
+        {
+          "value": "Referral"
+        }
+      ]
+    },
+    {
+      "link_id": "plan",
+      "text": "Plan",
+      "type": "text"
+    }
+  ],
+  "family_link": [
+    {
+      "link_id": "relation",
+      "text": "This patient is the",
+      "type": "choice",
+      "required": true,
+      "answer_option": [
+        {
+          "value": "Mother"
+        },
+        {
+          "value": "Child"
+        }
+      ]
+    },
+    {
+      "link_id": "patient_id",
+      "text": "Linked patient record",
+      "type": "string"
+    },
+    {
+      "link_id": "patient_name",
+      "text": "Linked patient's name",
+      "type": "string"
+    },
+    {
+      "link_id": "active",
+      "text": "Link is active",
+      "type": "boolean",
+      "required": true
+    }
+  ]
+}
