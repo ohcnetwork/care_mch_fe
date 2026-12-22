@@ -609,11 +609,14 @@
               "span": 4,
               "widgets": [
                 {
-                  "type": "encounter_summary"
+                  "type": "detected_issues",
+                  "title": "Detected issues",
+                  "config": {
+                    "limit": 5
+                  }
                 },
                 {
-                  "type": "care_mch_fe.risk_tags",
-                  "title": "Risk flags"
+                  "type": "encounter_summary"
                 },
                 {
                   "type": "current_medications",
@@ -679,8 +682,11 @@
               "span": 4,
               "widgets": [
                 {
-                  "type": "care_mch_fe.risk_tags",
-                  "title": "Risk flags"
+                  "type": "detected_issues",
+                  "title": "Detected issues",
+                  "config": {
+                    "limit": 5
+                  }
                 },
                 {
                   "type": "care_team",
@@ -982,8 +988,11 @@
               "span": 4,
               "widgets": [
                 {
-                  "type": "care_mch_fe.risk_tags",
-                  "title": "Risk flags"
+                  "type": "detected_issues",
+                  "title": "Detected issues",
+                  "config": {
+                    "limit": 5
+                  }
                 },
                 {
                   "type": "care_mch_fe.mother_baby",
@@ -1434,11 +1443,14 @@
               "span": 4,
               "widgets": [
                 {
-                  "type": "encounter_summary"
+                  "type": "detected_issues",
+                  "title": "Detected issues",
+                  "config": {
+                    "limit": 5
+                  }
                 },
                 {
-                  "type": "care_mch_fe.risk_tags",
-                  "title": "Risk flags"
+                  "type": "encounter_summary"
                 },
                 {
                   "type": "care_mch_fe.pregnancy_timeline",
@@ -1507,12 +1519,15 @@
               "span": 4,
               "widgets": [
                 {
-                  "type": "care_mch_fe.mother_baby",
-                  "title": "Mother and baby"
+                  "type": "detected_issues",
+                  "title": "Detected issues",
+                  "config": {
+                    "limit": 5
+                  }
                 },
                 {
-                  "type": "care_mch_fe.risk_tags",
-                  "title": "Risk flags"
+                  "type": "care_mch_fe.mother_baby",
+                  "title": "Mother and baby"
                 },
                 {
                   "type": "service_requests",
@@ -1821,11 +1836,14 @@
               "span": 4,
               "widgets": [
                 {
-                  "type": "encounter_summary"
+                  "type": "detected_issues",
+                  "title": "Detected issues",
+                  "config": {
+                    "limit": 5
+                  }
                 },
                 {
-                  "type": "care_mch_fe.risk_tags",
-                  "title": "Risk flags"
+                  "type": "encounter_summary"
                 },
                 {
                   "type": "care_mch_fe.mother_baby",
@@ -2220,11 +2238,14 @@
               "span": 4,
               "widgets": [
                 {
-                  "type": "encounter_summary"
+                  "type": "detected_issues",
+                  "title": "Detected issues",
+                  "config": {
+                    "limit": 5
+                  }
                 },
                 {
-                  "type": "care_mch_fe.risk_tags",
-                  "title": "Risk flags"
+                  "type": "encounter_summary"
                 },
                 {
                   "type": "care_mch_fe.mother_baby",
@@ -2364,6 +2385,13 @@
             {
               "span": 4,
               "widgets": [
+                {
+                  "type": "detected_issues",
+                  "title": "Detected issues",
+                  "config": {
+                    "limit": 5
+                  }
+                },
                 {
                   "type": "care_team",
                   "title": "KMC providers (mother, father, family)"
@@ -2756,8 +2784,11 @@
               "span": 4,
               "widgets": [
                 {
-                  "type": "care_mch_fe.risk_tags",
-                  "title": "Risk flags"
+                  "type": "detected_issues",
+                  "title": "Detected issues",
+                  "config": {
+                    "limit": 5
+                  }
                 },
                 {
                   "type": "care_mch_fe.mother_baby",
@@ -3113,8 +3144,11 @@
               "span": 4,
               "widgets": [
                 {
-                  "type": "care_mch_fe.risk_tags",
-                  "title": "Risk flags"
+                  "type": "detected_issues",
+                  "title": "Detected issues",
+                  "config": {
+                    "limit": 5
+                  }
                 },
                 {
                   "type": "current_medications",
@@ -3170,6 +3204,13 @@
             {
               "span": 4,
               "widgets": [
+                {
+                  "type": "detected_issues",
+                  "title": "Detected issues",
+                  "config": {
+                    "limit": 5
+                  }
+                },
                 {
                   "type": "vitals",
                   "title": "MUAC",
@@ -3297,12 +3338,15 @@
               "span": 4,
               "widgets": [
                 {
-                  "type": "care_mch_fe.mother_baby",
-                  "title": "Mother and baby"
+                  "type": "detected_issues",
+                  "title": "Detected issues",
+                  "config": {
+                    "limit": 5
+                  }
                 },
                 {
-                  "type": "care_mch_fe.risk_tags",
-                  "title": "Risk flags"
+                  "type": "care_mch_fe.mother_baby",
+                  "title": "Mother and baby"
                 },
                 {
                   "type": "recent_encounters",

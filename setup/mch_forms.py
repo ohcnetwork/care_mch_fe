@@ -160,26 +160,22 @@ class _Form:
         }
 
 
-# Patient tags the actions apply. Created per facility by install.py.
+# Patient tags mark the groups a team follows over months (cohorts). A clinical
+# finding is a detected issue on the encounter instead (issue() below).
+# Created per facility by install.py.
 TAGS = {
     "high_risk_pregnancy": ("High-risk pregnancy", "PMSMA high-risk factor or raised BP in pregnancy", "#dc2626"),
-    "pre_eclampsia": ("Pre-eclampsia risk", "BP 140/90 or more with proteinuria", "#b91c1c"),
-    "severe_hypertension": ("Severe hypertension", "BP 160/110 or more", "#7f1d1d"),
-    "anaemia_pregnancy": ("Anaemia in pregnancy", "Hb under 11 g/dL", "#d97706"),
-    "severe_anaemia": ("Severe anaemia", "Hb under 7 g/dL", "#b45309"),
-    "labour_alert": ("Labour: needs action", "Labour Care Guide value outside the WHO alert range", "#dc2626"),
-    "pph": ("Postpartum haemorrhage", "Blood loss 500 ml or more", "#b91c1c"),
-    "pnd_risk": ("Postnatal depression risk", "EPDS 13 or more, or any thought of self-harm", "#7c3aed"),
     "small_baby": ("Small or preterm baby", "Under 2.5 kg or under 37 weeks: kangaroo mother care", "#0891b2"),
-    "psbi": ("Newborn danger signs", "Possible serious bacterial infection (WHO PSBI)", "#dc2626"),
-    "newborn_jaundice": ("Severe newborn jaundice", "Jaundice to palms and soles", "#ca8a04"),
-    "sam": ("Severe acute malnutrition", "MUAC under 11.5 cm or bilateral oedema", "#b91c1c"),
-    "mam": ("Moderate acute malnutrition", "MUAC 11.5 to 12.5 cm", "#d97706"),
 }
 
 
 def tag(key):
     return {"slug": "tag_patient", "params": {"tag": f"@tag:{key}"}, "context": "patient"}
+
+
+def issue(severity, note):
+    """Raise a detected issue on the encounter (FHIR DetectedIssue, observation alert)."""
+    return {"slug": "create_detected_issue", "params": {"severity": severity, "note": note}, "context": "encounter"}
 
 
 def priority(level):
@@ -296,12 +292,12 @@ def _forms():
     f.text("plan", "Assessment and plan", long=True).date("next_visit", "Next contact")
     f.act(
         f"{v('sbp')} >= 160 or {v('dbp')} >= 110",
-        tag("severe_hypertension"), tag("high_risk_pregnancy"), priority("emergency"),
+        issue("high", "Severe hypertension in pregnancy: BP 160/110 or more"), tag("high_risk_pregnancy"), priority("emergency"),
         say("Severe hypertension in pregnancy. WHO: give an antihypertensive now, magnesium sulphate if pre-eclampsia, and refer to a CEmONC facility."),
     )
     f.act(
         f"{RAISED_BP} and {PROTEINURIA}",
-        tag("pre_eclampsia"), tag("high_risk_pregnancy"), priority("urgent"),
+        issue("high", "Possible pre-eclampsia: BP 140/90 or more with proteinuria"), tag("high_risk_pregnancy"), priority("urgent"),
         say("Possible pre-eclampsia: BP 140/90 or more with proteinuria. Check for severe features, plan magnesium sulphate and timely birth, and refer."),
     )
     f.act(
@@ -324,12 +320,12 @@ def _forms():
     f.choice("syphilis", "Syphilis test", ["Negative", "Positive", "Not done"])
     f.act(
         f"{v('hb')} < 7",
-        tag("severe_anaemia"), tag("anaemia_pregnancy"), tag("high_risk_pregnancy"), priority("urgent"),
+        issue("high", "Severe anaemia in pregnancy: Hb under 7 g/dL"), tag("high_risk_pregnancy"), priority("urgent"),
         say("Severe anaemia (Hb under 7 g/dL). Refer: IV iron or transfusion, and plan birth at a facility with blood."),
     )
     f.act(
-        f"{v('hb')} < 11",
-        tag("anaemia_pregnancy"),
+        f"{v('hb')} >= 7 and {v('hb')} < 11",
+        issue("moderate", "Anaemia in pregnancy: Hb under 11 g/dL"),
         say("Anaemia in pregnancy. Give daily iron and folic acid (or MMS); consider IV iron in later pregnancy. Recheck Hb in 4 weeks."),
     )
     forms.append(f)
@@ -398,12 +394,12 @@ def _forms():
     # The emergency action runs last, so its priority wins.
     f.act(
         'q_lcg__assessment != "Normal progress"',
-        tag("labour_alert"), priority("urgent"),
+        issue("moderate", "Labour Care Guide: a value is outside the WHO alert range"), priority("urgent"),
         say("Labour needs action. Record the plan and reassess at the interval set on the guide."),
     )
     f.act(
         f'{v("lcg__fhr")} < 110 or {v("lcg__fhr")} >= 160 or q_lcg__fhr_deceleration == "Late"',
-        tag("labour_alert"), priority("emergency"),
+        issue("high", "Fetal distress: heart rate outside 110 to 159/min or late decelerations"), priority("emergency"),
         say("Fetal heart rate outside 110 to 159/min or late decelerations. WHO LCG: change position, IV fluids, stop oxytocin, reassess in 15 minutes and prepare for urgent birth."),
     )
     forms.append(f)
@@ -430,11 +426,12 @@ def _forms():
     f.num("blood_loss_ml", "Total blood loss (ml)", integer=True, required=True)
     f.act(
         "q_blood_loss_ml >= 500",
-        tag("pph"), priority("emergency"),
+        issue("high", "Postpartum haemorrhage: blood loss 500 ml or more"), priority("emergency"),
         say("Postpartum haemorrhage (500 ml or more). Start the E-MOTIVE bundle now: uterine massage, oxytocics, tranexamic acid, IV fluids, examination, escalation."),
     )
     f.act(
         f"{v('birth_weight')} < 2.5 or q_ga_at_birth < 37",
+        issue("moderate", "Small or preterm baby: start kangaroo mother care"),
         say("Small or preterm baby. WHO 2022: start kangaroo mother care right after birth. Register the baby from the mother-baby card."),
     )
     forms.append(f)
@@ -448,9 +445,9 @@ def _forms():
     f.yes("escalation", "Escalation (senior help, referral, blood)")
     f.num("total_blood_loss_ml", "Total blood loss (ml)", integer=True)
     f.choice("pph_outcome", "Outcome", ["Bleeding controlled", "Referred", "Surgery", "Transfused"], repeats=True)
-    f.act("True", tag("pph"))
     f.act(
         "q_massage == False or q_oxytocics == False or q_txa == False or q_iv_fluids == False",
+        issue("high", "E-MOTIVE bundle incomplete: give massage, oxytocics, tranexamic acid and IV fluids together"),
         priority("emergency"),
         say("The MOTIVE bundle is incomplete. Give every part together: massage, oxytocics, tranexamic acid 1 g IV within 3 hours of birth, IV fluids."),
     )
@@ -510,11 +507,12 @@ def _forms():
     f.choice("referral", "Action", ["None needed", "Rescreen in 2 weeks", "Referred to mental health"])
     f.act(
         f'{v("epds_total")} >= 13 or q_epds_10 != "0"',
-        tag("pnd_risk"), priority("urgent"),
+        issue("high", "Probable postnatal depression or thoughts of self-harm (EPDS)"), priority("urgent"),
         say("Probable postnatal depression, or thoughts of self-harm. Do not leave her alone if at risk; refer to mental health care today."),
     )
     f.act(
         f'{v("epds_total")} >= 10 and {v("epds_total")} < 13 and q_epds_10 == "0"',
+        issue("low", "Possible postnatal depression: EPDS 10 to 12, rescreen in 2 weeks"),
         say("Possible depression (EPDS 10 to 12). Offer support and rescreen in 2 weeks."),
     )
     forms.append(f)
@@ -552,7 +550,7 @@ def _forms():
     f.choice("feeding", "Feeding", ["Exclusive breastfeeding", "Mixed feeding", "Not feeding well"])
     f.act(
         f'"None" not in q_psbi_signs or {v("temperature")} < 35.5 or {v("temperature")} >= 37.5',
-        tag("psbi"), priority("emergency"),
+        issue("high", "Newborn danger signs: possible serious bacterial infection (WHO PSBI)"), priority("emergency"),
         say("Possible serious bacterial infection (WHO PSBI). Give the first dose of antibiotics and refer; keep the baby warm and breastfeeding on the way."),
     )
     f.act(
@@ -561,7 +559,7 @@ def _forms():
     )
     f.act(
         'q_jaundice == "Palms and soles"',
-        tag("newborn_jaundice"), priority("urgent"),
+        issue("high", "Severe newborn jaundice: to the palms and soles"), priority("urgent"),
         say("Jaundice to the palms and soles: severe. Refer for bilirubin and phototherapy today."),
     )
     f.act(
@@ -654,12 +652,12 @@ def _forms():
     f.choice("wasting_plan", "Plan", ["Outpatient therapeutic care (OTP)", "Refer to NRC", "Supplementary feeding", "Counselling and follow-up"])
     f.act(
         f'q_oedema != "None" or {v("muac")} < 11.5',
-        tag("sam"), priority("urgent"),
+        issue("high", "Severe acute malnutrition: MUAC under 11.5 cm or oedema"), priority("urgent"),
         say("Severe acute malnutrition. Do the appetite test and check for complications: refer to an NRC if either fails, otherwise start RUTF in outpatient care."),
     )
     f.act(
         f'q_oedema == "None" and {v("muac")} >= 11.5 and {v("muac")} < 12.5',
-        tag("mam"),
+        issue("moderate", "Moderate acute malnutrition: MUAC 11.5 to 12.5 cm"),
         say("Moderate acute malnutrition (WHO 2023). Counsel on feeding, give supplementary food where available, and review every 2 weeks."),
     )
     forms.append(f)
