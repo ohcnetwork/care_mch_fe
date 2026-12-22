@@ -1,6 +1,7 @@
 /**
- * WHO Labour Care Guide (2020): one row per assessment and the alert
- * thresholds printed on the guide. A value outside them asks for action.
+ * The partograph as used in India (MoHFW SBA guidelines, LaQshya): one row
+ * per assessment, the alert line from 4 cm at 1 cm an hour and the action
+ * line 4 hours to its right. A value outside the thresholds asks for action.
  */
 import type { FormEntry } from "./api";
 import { first, num, ofSlug, time } from "./answers";
@@ -25,14 +26,22 @@ export interface LcgPoint {
 
 export type Alert = { field: keyof LcgPoint; message: string };
 
-/** Hours at one dilatation in active labour before the guide alerts. */
-export const DILATATION_LIMIT_HOURS: Record<number, number> = {
-  5: 6,
-  6: 5,
-  7: 3,
-  8: 2.5,
-  9: 2,
-};
+/** Active labour starts at this dilatation on the partograph. */
+export const ACTIVE_PHASE_CM = 4;
+/** The action line runs this many hours to the right of the alert line. */
+export const ACTION_LINE_HOURS = 4;
+
+/** Where the alert line starts: the first assessment at 4 cm or more. */
+export function alertLineStart(points: LcgPoint[]): LcgPoint | undefined {
+  return points.find(
+    (q) => q.cervix !== undefined && q.cervix >= ACTIVE_PHASE_CM,
+  );
+}
+
+/** Dilatation the alert line expects at `time` (1 cm an hour). */
+export function alertLineAt(start: LcgPoint, time: number): number {
+  return start.cervix! + (time - start.time) / 3_600_000;
+}
 
 export function lcgPoints(entries: FormEntry[]): LcgPoint[] {
   return ofSlug(entries, "mch-labour-care-guide")
@@ -73,10 +82,10 @@ export function currentLabour(points: LcgPoint[]): LcgPoint[] {
 export function alertsFor(point: LcgPoint, before: LcgPoint[]): Alert[] {
   const alerts: Alert[] = [];
   const p = point;
-  if (p.fhr !== undefined && (p.fhr < 110 || p.fhr >= 160))
+  if (p.fhr !== undefined && (p.fhr < 120 || p.fhr > 160))
     alerts.push({
       field: "fhr",
-      message: `Fetal heart rate ${p.fhr}/min (normal 110 to 159)`,
+      message: `Fetal heart rate ${p.fhr}/min (normal 120 to 160)`,
     });
   if (p.deceleration === "Late")
     alerts.push({ field: "deceleration", message: "Late decelerations" });
@@ -108,17 +117,20 @@ export function alertsFor(point: LcgPoint, before: LcgPoint[]): Alert[] {
       message: `Temperature ${p.temperature} °C`,
     });
 
-  // Progress: hours spent at the current dilatation in active labour (5 cm+).
-  if (p.cervix !== undefined && p.cervix >= 5 && p.cervix < 10) {
-    const firstAtThis = [...before, p].find(
-      (q) => q.cervix !== undefined && q.cervix >= p.cervix!,
-    );
-    const hours = firstAtThis ? (p.time - firstAtThis.time) / 3_600_000 : 0;
-    const limit = DILATATION_LIMIT_HOURS[p.cervix];
-    if (limit !== undefined && hours >= limit)
+  // Progress: dilatation against the alert and action lines (from 4 cm).
+  const start = alertLineStart([...before, p]);
+  if (start && p.cervix !== undefined && p.cervix < 10 && p !== start) {
+    // Half a centimetre of slack for charting times that are a little late.
+    const expected = alertLineAt(start, p.time) - 0.5;
+    if (p.cervix < expected - ACTION_LINE_HOURS)
       alerts.push({
         field: "cervix",
-        message: `${p.cervix} cm for ${hours.toFixed(1)} h (alert at ${limit} h)`,
+        message: `${p.cervix} cm: crossed the action line`,
+      });
+    else if (p.cervix < expected)
+      alerts.push({
+        field: "cervix",
+        message: `${p.cervix} cm: crossed the alert line`,
       });
   }
   return alerts;

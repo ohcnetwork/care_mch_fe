@@ -5,20 +5,22 @@ birth, the postnatal weeks, the newborn and the child to five years. It is
 frontend-only and models everything with CARE's own FHIR resources, so there
 is no backend plugin and no database migration:
 
-| Need                                                         | How it is modelled in CARE                                                                                                                |
-| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Clinical readings (BP, Hb, fetal heart, weight, MUAC, EPDS…) | Questionnaire answers with LOINC codes, saved as **Observations**                                                                         |
-| Pregnancy facts (LMP, EDD, gravida, parity)                  | Observations (8665-2, 11778-8, 11996-6, 11977-6)                                                                                          |
-| Risk (pre-eclampsia, anaemia, PPH, PSBI, SAM…)               | **Questionnaire actions**: on submit, a rule over the answers tags the patient, raises the encounter priority and shows the WHO next step |
-| Labour Care Guide entry                                      | A **registered question group**: the plugin draws the WHO guide's entry form; the fields stay ordinary questions and observations         |
-| Mother–baby link                                             | A registered question group on a patient form, filled on both records                                                                     |
-| Screens                                                      | Five **workspaces** built from core widgets plus this plugin's widgets                                                                    |
+| Need                                                         | How it is modelled in CARE                                                                                                                   |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clinical readings (BP, Hb, fetal heart, weight, MUAC, EPDS…) | Questionnaire answers with LOINC codes, saved as **Observations**                                                                            |
+| Pregnancy facts (LMP, EDD, gravida, parity)                  | Observations (8665-2, 11778-8, 11996-6, 11977-6)                                                                                             |
+| Risk (pre-eclampsia, anaemia, PPH, PSBI, SAM…)               | **Questionnaire actions**: on submit, a rule over the answers tags the patient, raises the encounter priority and shows the Indian next step |
+| Partograph entry                                             | A **registered question group**: the plugin draws the partograph entry form; the fields stay ordinary questions and observations             |
+| Mother–baby link                                             | A registered question group on a patient form, filled on both records                                                                        |
+| Screens                                                      | Five **workspaces** built from core widgets plus this plugin's widgets                                                                       |
 
-Built on WHO guidance: the 2016 ANC model (8 contacts), the 2020 Labour Care
-Guide, the 2023 PPH recommendations (calibrated drape and the E-MOTIVE
-bundle), 2022 postnatal care (4 contacts and a depression screen), immediate
-kangaroo mother care (2022), PSBI management, and the 2023 wasting guideline.
-High-risk pregnancy factors follow India's PMSMA list.
+Built for Indian practice (MoHFW, FOGSI, IAP): four ANC visits plus the PMSMA
+check on the 9th, PMSMA high-risk factors, Anaemia Mukt Bharat grades, DIPSI
+for GDM (MoHFW 2018), FOGSI low-dose aspirin, the partograph for every birth
+(LaQshya) with FHR 120 to 160, MoHFW PPH first response with tranexamic acid,
+HBNC postnatal visits (days 1, 3, 7, 14, 21, 28, 42), MoHFW PSBI management and
+SNCU referral, KMC, Tele MANAS for EPDS, the RBSK developmental screen with DEIC
+referral, and CMAM 2023 for wasting. Growth uses WHO standards, as IAP advises.
 
 ## What's in it
 
@@ -26,8 +28,8 @@ High-risk pregnancy factors follow India's PMSMA list.
 
 | Widget             | Type                             | Shows                                                                                                           |
 | ------------------ | -------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Pregnancy timeline | `care_mch_fe.pregnancy_timeline` | Gestation, EDD, the 8 WHO ANC contacts (done, missed, due), then the 4 postnatal contacts after a birth record  |
-| Labour Care Guide  | `care_mch_fe.labour_care_guide`  | The current labour's guide as a grid, values beyond the WHO alert thresholds in red, and a cervicograph         |
+| Pregnancy timeline | `care_mch_fe.pregnancy_timeline` | Gestation, EDD, the 4 MoHFW ANC visits and PMSMA checks, then the HBNC postnatal visits after a birth record    |
+| Partograph         | `care_mch_fe.labour_care_guide`  | The current labour as a grid, abnormal values in red, and a cervicograph with the alert and action lines        |
 | Mother and baby    | `care_mch_fe.mother_baby`        | The linked mother or baby with their latest readings and the birth details; register a newborn or link a record |
 | Risk flags         | `care_mch_fe.risk_tags`          | The patient's clinical tags, which the forms' actions keep up to date                                           |
 

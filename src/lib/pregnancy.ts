@@ -1,26 +1,32 @@
 /**
  * Where a woman is in pregnancy and after birth, from her MCH forms, against
- * the WHO 2016 eight-contact ANC model and the WHO 2022 postnatal schedule.
+ * the MoHFW schedules: four ANC visits (SBA guidelines) with the monthly PMSMA
+ * check on the 9th, and the home-based newborn care (HBNC) postnatal visits.
  */
 import type { FormEntry } from "./api";
 import { DAY, WEEK, last, num, ofSlug, time } from "./answers";
 
-/** WHO 2016 ANC model: contacts at these weeks of gestation. */
-export const ANC_WEEKS = [12, 20, 26, 30, 34, 36, 38, 40] as const;
+/** MoHFW: at least four ANC visits, each in its window of gestation (weeks). */
+export const ANC_VISITS = [
+  { label: "Up to 12 wk", at: 12, from: 0, to: 13 },
+  { label: "14–26 wk", at: 26, from: 13, to: 27 },
+  { label: "28–34 wk", at: 34, from: 27, to: 35 },
+  { label: "36 wk to term", at: 36, from: 35, to: 43 },
+] as const;
 
-/** Each scheduled contact covers gestation from `from` up to `to` weeks. */
-const ANC_WINDOWS = ANC_WEEKS.map((week, i) => ({
-  week,
-  from: i === 0 ? 0 : (ANC_WEEKS[i - 1] + week) / 2,
-  to: i === ANC_WEEKS.length - 1 ? 43 : (week + ANC_WEEKS[i + 1]) / 2,
-}));
-
-/** WHO 2022: at least four postnatal contacts in the first six weeks. */
+/**
+ * Postnatal visits (MoHFW PNC and HBNC): day 1, 3, 7 and 42 for every
+ * mother and baby; the ASHA also visits on days 14, 21 and 28. `key` is the
+ * answer on the postnatal form; `from` and `to` are days after birth.
+ */
 export const PNC_SCHEDULE = [
-  { key: "Within 24 hours", from: 0, to: 1 },
-  { key: "48 to 72 hours", from: 1, to: 3.5 },
-  { key: "7 to 14 days", from: 6, to: 15 },
-  { key: "6 weeks", from: 35, to: 49 },
+  { key: "Day 1 (within 24 hours)", label: "Day 1", from: 0, to: 1.5 },
+  { key: "Day 3", label: "Day 3", from: 1.5, to: 5 },
+  { key: "Day 7", label: "Day 7", from: 5, to: 10.5 },
+  { key: "Day 14", label: "Day 14", from: 10.5, to: 17.5 },
+  { key: "Day 21", label: "Day 21", from: 17.5, to: 24.5 },
+  { key: "Day 28", label: "Day 28", from: 24.5, to: 35 },
+  { key: "Day 42 (6 weeks)", label: "Day 42", from: 35, to: 49 },
 ] as const;
 
 export type SlotState = "done" | "missed" | "due" | "upcoming";
@@ -43,6 +49,8 @@ export interface PregnancyView {
   gaDays?: number;
   trimester?: 1 | 2 | 3;
   contacts: number;
+  /** ANC contacts marked as a PMSMA check (9th of the month). */
+  pmsma: number;
   anc: Slot[];
   birth?: { time: number; mode?: string; weight?: number; ga?: number };
   /** Days since birth, after a birth record. */
@@ -57,7 +65,8 @@ export function pregnancyView(
   now = Date.now(),
 ): PregnancyView {
   const registration = last(ofSlug(entries, "mch-anc-registration"));
-  if (!registration) return { stage: "none", contacts: 0, anc: [], pnc: [] };
+  if (!registration)
+    return { stage: "none", contacts: 0, pmsma: 0, anc: [], pnc: [] };
 
   const a = registration.answers;
   const lmp =
@@ -85,7 +94,7 @@ export function pregnancyView(
   }));
 
   const currentGa = gaAt(end);
-  const anc: Slot[] = ANC_WINDOWS.map((w) => {
+  const anc: Slot[] = ANC_VISITS.map((w) => {
     const hit = contactGa.find(
       (c) => c.ga !== undefined && c.ga >= w.from && c.ga < w.to,
     );
@@ -97,7 +106,7 @@ export function pregnancyView(
     else if (currentGa >= w.to) state = "missed";
     else if (currentGa >= w.from) state = "due";
     else state = "upcoming";
-    return { label: `${w.week}w`, at: w.week, state, doneAt: hit?.time };
+    return { label: w.label, at: w.at, state, doneAt: hit?.time };
   });
 
   const view: PregnancyView = {
@@ -105,6 +114,7 @@ export function pregnancyView(
     lmp,
     edd,
     contacts: contactsInPregnancy.length,
+    pmsma: contactsInPregnancy.filter((e) => e.answers.pmsma === "true").length,
     anc,
     pnc: [],
   };
@@ -144,7 +154,7 @@ export function pregnancyView(
     else if (daysSince >= slot.to) state = "missed";
     else if (daysSince >= slot.from) state = "due";
     else state = "upcoming";
-    return { label: slot.key, at: slot.from, state, doneAt: hit?.time };
+    return { label: slot.label, at: slot.from, state, doneAt: hit?.time };
   });
   return view;
 }

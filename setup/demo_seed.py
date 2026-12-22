@@ -241,7 +241,7 @@ class Story:
 
     def anc_contact(self, mother, day, n, ga, sbp, dbp, weight, hb, fundal, fhr, status="completed", **more):
         start = self.at(day, 10)
-        labs = {k: more.pop(k) for k in ("fasting_glucose", "ogtt_2h") if k in more}
+        dipsi = more.pop("dipsi_2h", None)
         enc = self.encounter(mother, start, None if status != "completed" else start + timedelta(minutes=40), status)
         self.submit(
             "mch-anc-contact",
@@ -258,7 +258,10 @@ class Story:
             **more,
         )
         if hb is not None:
-            self.submit("mch-anc-labs", mother, enc, start + timedelta(minutes=25), hb=hb, **labs)
+            self.submit("mch-anc-labs", mother, enc, start + timedelta(minutes=25), hb=hb)
+        if dipsi is not None:
+            self.submit("mch-gdm-dipsi", mother, enc, start + timedelta(minutes=30), dipsi_2h=dipsi,
+                        dipsi_visit="First ANC visit" if n == 1 else "24 to 28 weeks")
         return enc
 
     def fathima(self):
@@ -269,7 +272,8 @@ class Story:
         lmp = self.today - timedelta(weeks=34)
         first = lmp + timedelta(weeks=12)
         enc = self.anc_contact(mother, first, 1, 12, 118, 76, 48.5, 10.4, None, None, muac=22.5, urine_protein="Nil",
-                               fetal_movements="Not yet felt", danger_signs="None", plan="Booked. IFA, calcium. Td 1.")
+                               fetal_movements="Not yet felt", danger_signs="None", dipsi_2h=112,
+                               plan="Booked. IFA, calcium from 14 weeks. Td 1. DIPSI normal.")
         when = self.at(first, 10, 5)
         self.submit("mch-anc-registration", mother, enc, when, lmp=lmp, edd=lmp + timedelta(days=280),
                     dating_method="Both", gravida=1, parity=0, abortions=0, living_children=0, booking_height=151,
@@ -279,23 +283,24 @@ class Story:
         self.submit("mch-anc-hrp-screen", mother, enc, when, hrp_factors="Low MUAC (under 23 cm)",
                     pe_high_risk="None", pe_moderate_risk="First pregnancy", aspirin_started=False,
                     calcium_started=True, gdm_screen_done=False)
-        self.submit("mch-anc-counselling", mother, enc, when, topics=["Nutrition", "Danger signs"], ifa_mms="IFA",
+        self.submit("mch-anc-counselling", mother, enc, when, topics=["Nutrition", "Danger signs"], ifa_mms="IFA 1 a day (180 days)",
                     ifa_adherence="Good", td_doses=1)
         e = self.anc_contact(mother, lmp + timedelta(weeks=20), 2, 20, 124, 80, 51.0, 9.8, 20, 148, urine_protein="Nil",
-                             fetal_movements="Normal", danger_signs="None", fasting_glucose=84, plan="Mild anaemia: IFA twice daily.")
-        self.submit("mch-anc-counselling", mother, e, self.at(lmp + timedelta(weeks=20), 10, 30), ifa_mms="IFA",
+                             fetal_movements="Normal", danger_signs="None", pmsma=True, plan="Moderate anaemia (Hb 9.8): IFA twice daily, albendazole.")
+        self.submit("mch-anc-counselling", mother, e, self.at(lmp + timedelta(weeks=20), 10, 30), ifa_mms="IFA 2 a day (treatment)",
+                    calcium_given=True,
                     ifa_adherence="Partial", deworming=True, td_doses=2)
         self.anc_contact(mother, lmp + timedelta(weeks=26), 3, 26, 132, 84, 53.5, 9.6, 25, 146, urine_protein="Nil",
-                         fetal_movements="Normal", danger_signs="None", ogtt_2h=128, plan="BP rising. Review in 4 weeks.")
+                         fetal_movements="Normal", danger_signs="None", pmsma=True, dipsi_2h=128, plan="BP rising. DIPSI normal. Review in 4 weeks.")
         self.anc_contact(mother, lmp + timedelta(weeks=30), 4, 30, 138, 88, 55.8, 9.5, 29, 144, urine_protein="Trace",
-                         fetal_movements="Normal", danger_signs="None", plan="BP borderline. Review in 2 weeks; return if headache.")
+                         fetal_movements="Normal", danger_signs="None", pmsma=True, plan="BP borderline. Review in 2 weeks; return if headache.")
         self.anc_contact(mother, self.today, 5, 34, 146, 94, 58.4, 9.4, 33, 142, status="in_progress",
                          urine_protein="1+", fetal_movements="Normal", danger_signs="Severe headache", muac=22.8,
                          next_visit=self.today + timedelta(days=7))
         self.log("Fathima Rahman: 5 ANC contacts, today in progress")
 
     def reshma(self):
-        """In labour now: six hourly Labour Care Guide entries; fetal heart climbs to 168 in the last hour."""
+        """In labour now: six hourly partograph entries; progress slows past the alert line and the fetal heart climbs to 168."""
         mother, new = self.patient("Reshma Thomas", "female", self.d(1999, 7, 14), "A+", "Edappally, Kochi")
         if not new:
             return self.log("Reshma Thomas exists; skipped")
@@ -310,12 +315,12 @@ class Story:
         self.submit("mch-labour-supportive-care", mother, enc, admitted, companion=True, mobility=True, fluids=True,
                     pain_relief=["Massage", "Breathing"], privacy=True)
         rows = [  # hours ago, cervix, fhr, contractions, pulse, sbp, dbp, temp, descent, assessment
-            (6, 5, 136, 3, 84, 118, 76, 36.8, "4/5", "Normal progress"),
+            (6, 4, 136, 3, 84, 118, 76, 36.8, "4/5", "Normal progress"),
             (5, 5, 138, 3, 86, 120, 78, 36.8, "4/5", "Normal progress"),
             (4, 6, 140, 4, 88, 118, 76, 36.9, "3/5", "Normal progress"),
-            (3, 6, 144, 4, 88, 122, 80, 37.0, "3/5", "Normal progress"),
-            (2, 7, 152, 4, 92, 124, 80, 37.1, "3/5", "Normal progress"),
-            (1, 8, 168, 5, 96, 126, 82, 37.4, "2/5", "Alert: needs action"),
+            (3, 7, 144, 4, 88, 122, 80, 37.0, "3/5", "Normal progress"),
+            (2, 8, 152, 4, 92, 124, 80, 37.1, "2/5", "Normal progress"),
+            (1, 8, 168, 5, 96, 126, 82, 37.4, "2/5", "Crossed alert line"),
         ]
         for hrs, cx, fhr, ctx, pulse, sbp, dbp, temp, descent, assess in rows:
             when = self.ago(hours=hrs)
@@ -324,8 +329,8 @@ class Story:
                         fhr_deceleration="None" if fhr < 160 else "Late", amniotic_fluid="Clear", fetal_position="Occiput anterior",
                         caput="0", moulding="0", pulse=pulse, sbp=sbp, dbp=dbp, temperature=temp, urine_protein="Nil",
                         contractions_10min=ctx, contraction_duration=40 + ctx * 3, cervix_cm=cx, descent=descent,
-                        assessment=assess, plan="Left lateral, IV fluids, reassess FHR in 15 min" if fhr >= 160 else "Continue")
-        self.log("Reshma Thomas: in labour, 6 Labour Care Guide entries")
+                        assessment=assess, plan="Left lateral, oxygen, IV fluids, stop oxytocin; recheck FHR in 15 min; obstetrician informed" if fhr > 160 else "Continue")
+        self.log("Reshma Thomas: in labour, 6 partograph entries")
 
     def divya_and_ananya(self):
         """The explainer-video family. Divya's 2026 pregnancy, PPH caught at 520 ml, and Ananya to 6 months."""
@@ -355,7 +360,7 @@ class Story:
         # Birth: 28 May 2026, vaginal birth after caesarean, PPH 520 ml caught by the drape
         born = self.at(self.d(2026, 5, 28), 8, 10)
         labour = self.encounter(mother, born - timedelta(hours=9), born + timedelta(days=2), "completed", "imp")
-        for hrs, cx, fhr in ((8, 5, 138), (6, 6, 140), (4, 7, 142), (2, 9, 144)):
+        for hrs, cx, fhr in ((7, 4, 138), (5, 6, 140), (3, 8, 142), (1, 10, 144)):
             t = born - timedelta(hours=hrs)
             self.submit("mch-labour-care-guide", mother, labour, t, lcg_time=t, companion=True, fhr=fhr, cervix_cm=cx,
                         contractions_10min=4, pulse=88, sbp=118, dbp=76, temperature=36.9, amniotic_fluid="Clear",
@@ -368,22 +373,29 @@ class Story:
                     detected_at=born + timedelta(minutes=12), drape_ml=520, massage=True, oxytocics=True, txa=True,
                     iv_fluids=True, examination=True, escalation=False, total_blood_loss_ml=560, pph_outcome="Bleeding controlled")
         self.submit("mch-essential-newborn-care", mother, labour, born + timedelta(minutes=50), skin_to_skin=True, bf_1h=True,
-                    vitamin_k=True, eye_care=True, temperature=36.8, kmc_needed=False)
+                    vitamin_k=True, eye_care=True, birth_doses=True, temperature=36.8, kmc_needed=False)
         baby, _ = self.patient("Ananya Krishnan", "female", self.d(2026, 5, 28), "A+")
         # Postnatal contacts for Divya
-        for when, contact, sbp, dbp, hb in ((born + timedelta(hours=20), "Within 24 hours", 112, 72, 9.8),
-                                            (born + timedelta(days=2, hours=4), "48 to 72 hours", 116, 74, 10.0)):
-            self.submit("mch-pnc-mother", mother, labour, when, pnc_contact=contact, sbp=sbp, dbp=dbp, temperature=36.9,
+        for when, contact, sbp, dbp, hb in ((born + timedelta(hours=20), "Day 1 (within 24 hours)", 112, 72, 9.8),
+                                            (born + timedelta(days=2, hours=4), "Day 3", 116, 74, 10.0)):
+            self.submit("mch-pnc-mother", mother, labour, when, pnc_contact=contact, visit_by="Medical officer", sbp=sbp, dbp=dbp, temperature=36.9,
                         pulse=84, hb=hb, bleeding="Normal", fundus="Well contracted", perineum="Healing", breasts="Normal",
                         pnc_danger_signs="None", plan="IFA continued 3 months.")
         day10 = self.at(self.d(2026, 6, 7), 11)
         e = self.encounter(mother, day10, day10 + timedelta(minutes=30))
-        self.submit("mch-pnc-mother", mother, e, day10, pnc_contact="7 to 14 days", sbp=118, dbp=76, temperature=36.7,
+        self.submit("mch-pnc-mother", mother, e, day10, pnc_contact="Day 7", visit_by="ANM", sbp=118, dbp=76, temperature=36.7,
                     hb=10.6, bleeding="Normal", fundus="Well contracted", perineum="Healing", breasts="Normal", pnc_danger_signs="None")
         self.submit("mch-pnc-mental-health", mother, e, day10, **{f"epds_{i}": v for i, v in enumerate("1002010000", start=1)}, epds_total=6, referral="None needed")
+        # HBNC home visits by the ASHA on days 14, 21 and 28
+        for day in (14, 21, 28):
+            t = self.at(self.d(2026, 5, 28) + timedelta(days=day), 15)
+            e = self.encounter(mother, t, t + timedelta(minutes=20), cls="hh")
+            self.submit("mch-pnc-mother", mother, e, t, pnc_contact=f"Day {day}", visit_by="ASHA (home visit)",
+                        temperature=36.8, bleeding="Normal", breasts="Normal", pnc_danger_signs="None",
+                        plan="Breastfeeding well; IFA and calcium continued.")
         wk6 = self.at(self.d(2026, 7, 9), 10)
         e = self.encounter(mother, wk6, wk6 + timedelta(minutes=30))
-        self.submit("mch-pnc-mother", mother, e, wk6, pnc_contact="6 weeks", sbp=118, dbp=76, hb=11.4, bleeding="Normal",
+        self.submit("mch-pnc-mother", mother, e, wk6, pnc_contact="Day 42 (6 weeks)", visit_by="Medical officer", sbp=118, dbp=76, hb=11.4, bleeding="Normal",
                     fundus="Well contracted", perineum="Healing", breasts="Normal", pnc_danger_signs="None",
                     plan="Uterus involuted, perineum healed; Copper-T inserted")
         self.submit("mch-family-planning", mother, e, wk6, counselled=True, method="PPIUCD", method_date=self.d(2026, 7, 9))
@@ -411,9 +423,9 @@ class Story:
                     foods="Ragi porridge, mashed banana, dal with rice (started 6 mo)",
                     advice="Add iron-rich foods and egg yolk; no added salt or sugar; continue vitamin D",
                     next_visit=self.today + timedelta(days=69))
-        self.submit("mch-development-gsed", baby, e, t + timedelta(minutes=10), age_band="4-6 months",
+        self.submit("mch-development-screen", baby, e, t + timedelta(minutes=10), age_band="6 months",
                     gross_motor="Achieved for age", fine_motor="Achieved for age", language="Achieved for age",
-                    social="Achieved for age", milestones_seen="Sits with support, rolls both ways; transfers objects; babbles ba-ba; recognises mother",
+                    social="Achieved for age", vision_hearing="Achieved for age", milestones_seen="Sits with support, rolls both ways; transfers objects; babbles ba-ba; recognises mother",
                     dev_assessment="On track for age")
         # Divya came with Ananya today: an open visit of her own, so the team can see her record too.
         self.encounter(mother, self.at(self.today, 9, 40), None, "in_progress")
@@ -439,9 +451,10 @@ class Story:
                     outcome="Live birth", baby_sex="Female", birth_weight=1.85, ga_at_birth=34, apgar_1=7, apgar_5=8,
                     resuscitation=False, blood_loss_ml=300)
         self.submit("mch-essential-newborn-care", mother, stay, born + timedelta(minutes=40), skin_to_skin=True, bf_1h=True,
-                    vitamin_k=True, eye_care=True, temperature=36.4, kmc_needed=True)
-        for hrs, contact, sbp, dbp in ((18, "Within 24 hours", 116, 74), (60, "48 to 72 hours", 118, 76)):
-            self.submit("mch-pnc-mother", mother, stay, born + timedelta(hours=hrs), pnc_contact=contact, sbp=sbp, dbp=dbp,
+                    vitamin_k=True, eye_care=True, birth_doses=True, temperature=36.4, kmc_needed=True)
+        for hrs, contact, sbp, dbp in ((18, "Day 1 (within 24 hours)", 116, 74), (60, "Day 3", 118, 76)):
+            self.submit("mch-pnc-mother", mother, stay, born + timedelta(hours=hrs), pnc_contact=contact,
+                        visit_by="Medical officer", sbp=sbp, dbp=dbp,
                         temperature=36.8, pulse=82, hb=10.8, bleeding="Normal", fundus="Well contracted", perineum="Healing",
                         breasts="Engorged" if hrs > 24 else "Normal", pnc_danger_signs="None")
         self.submit("mch-pnc-mental-health", mother, stay, self.ago(hours=2),
@@ -492,7 +505,7 @@ class Story:
                     temperature=37.0)
         self.submit("mch-wasting-assessment", child, e, t + timedelta(minutes=10), user=self.doctor, oedema="None",
                     muac=11.8, weight=6.70, length=71.4, wfl_z=-2.4, appetite_test="Pass", medical_complications=False,
-                    wasting_class="Moderate wasting", wasting_plan="Supplementary feeding")
+                    wasting_class="Moderate wasting", wasting_plan="Take-home ration and follow-up")
         self.submit("mch-child-feeding", child, e, t + timedelta(minutes=15), breastfeeding="Continuing with food",
                     meals_per_day=2, food_groups=2, foods="Rice gruel, biscuits",
                     advice="3 meals and 2 snacks a day; add egg, dal, oil or ghee to each meal. Review in 2 weeks.",

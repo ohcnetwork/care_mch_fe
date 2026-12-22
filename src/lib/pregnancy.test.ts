@@ -23,10 +23,13 @@ test("no registration means no pregnancy", () => {
   assert.equal(pregnancyView([], now).stage, "none");
 });
 
-test("34 weeks with 5 contacts: done, missed, due and upcoming slots", () => {
-  const lmp = now - 34 * WEEK;
-  const contacts = [12, 20, 26, 30].map((ga) =>
-    entry("mch-anc-contact", lmp + ga * WEEK, { ga_weeks: String(ga) }),
+test("30 weeks with 3 visits: done, due and upcoming slots", () => {
+  const lmp = now - 30 * WEEK;
+  const contacts = [11, 20, 24].map((ga) =>
+    entry("mch-anc-contact", lmp + ga * WEEK, {
+      ga_weeks: String(ga),
+      pmsma: ga === 24 ? "true" : "false",
+    }),
   );
   const view = pregnancyView(
     [
@@ -36,17 +39,18 @@ test("34 weeks with 5 contacts: done, missed, due and upcoming slots", () => {
     now,
   );
   assert.equal(view.stage, "pregnant");
-  assert.equal(view.gaWeeks, 34);
+  assert.equal(view.gaWeeks, 30);
   assert.equal(view.trimester, 3);
-  assert.equal(view.contacts, 4);
+  assert.equal(view.contacts, 3);
+  assert.equal(view.pmsma, 1);
   assert.deepEqual(
     view.anc.map((s) => s.state),
-    ["done", "done", "done", "done", "due", "upcoming", "upcoming", "upcoming"],
+    ["done", "done", "due", "upcoming"],
   );
 });
 
 test("a skipped window is missed", () => {
-  const lmp = now - 28 * WEEK;
+  const lmp = now - 30 * WEEK;
   const view = pregnancyView(
     [
       entry("mch-anc-registration", lmp + 10 * WEEK, { lmp: iso(lmp) }),
@@ -55,8 +59,8 @@ test("a skipped window is missed", () => {
     now,
   );
   assert.deepEqual(
-    view.anc.slice(0, 4).map((s) => s.state),
-    ["done", "missed", "missed", "due"],
+    view.anc.map((s) => s.state),
+    ["done", "missed", "due", "upcoming"],
   );
 });
 
@@ -74,10 +78,10 @@ test("after a birth record the PNC schedule applies", () => {
         ga_at_birth: "34",
       }),
       entry("mch-pnc-mother", born + 18 * 3_600_000, {
-        pnc_contact: "Within 24 hours",
+        pnc_contact: "Day 1 (within 24 hours)",
       }),
       entry("mch-pnc-mother", born + 60 * 3_600_000, {
-        pnc_contact: "48 to 72 hours",
+        pnc_contact: "Day 3",
       }),
     ],
     now,
@@ -87,12 +91,20 @@ test("after a birth record the PNC schedule applies", () => {
   assert.equal(view.birth?.weight, 1.85);
   assert.deepEqual(
     view.pnc.map((s) => s.state),
-    ["done", "done", "upcoming", "upcoming"],
+    [
+      "done",
+      "done",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+      "upcoming",
+    ],
   );
-  // Born at 34 weeks: the 36, 38 and 40 week contacts drop off; 34 was missed.
+  // Born at 34 weeks: the 36-week visit drops off; the 28 to 34 one was missed.
   assert.deepEqual(
     view.anc.map((s) => s.at),
-    [12, 20, 26, 30, 34],
+    [12, 26, 34],
   );
-  assert.equal(view.anc[4].state, "missed");
+  assert.equal(view.anc[2].state, "missed");
 });

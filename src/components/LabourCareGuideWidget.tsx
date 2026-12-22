@@ -3,7 +3,14 @@ import { useLoad } from "@/hooks/useLoad";
 import { useTranslation, type Translate } from "@/hooks/useTranslation";
 import { loadEntries } from "@/lib/api";
 import { formatShort, formatTime } from "@/lib/format";
-import { alertsFor, currentLabour, lcgPoints, type LcgPoint } from "@/lib/lcg";
+import {
+  ACTION_LINE_HOURS,
+  alertLineStart,
+  alertsFor,
+  currentLabour,
+  lcgPoints,
+  type LcgPoint,
+} from "@/lib/lcg";
 import type { PluginPatientWidgetProps } from "@/types/host";
 
 type Row = {
@@ -45,14 +52,24 @@ const ROWS: Row[] = [
   { key: "row_assessment", fields: ["assessment"], show: (p) => p.assessment },
 ];
 
-/** Cervical dilatation over the hours of active labour. */
+/** Cervical dilatation over the hours of labour, with the alert and action lines. */
 function Cervicograph({ points, t }: { points: LcgPoint[]; t: Translate }) {
   const withCx = points.filter((p) => p.cervix !== undefined);
   if (withCx.length < 2) return null;
   const start = withCx[0].time;
+  const active = alertLineStart(withCx);
+  // Wide enough for the last entry and, once labour is active, the action line.
   const hours = Math.max(
-    6,
+    8,
     Math.ceil((withCx[withCx.length - 1].time - start) / 3_600_000) + 1,
+    active
+      ? Math.ceil(
+          (active.time - start) / 3_600_000 +
+            10 -
+            active.cervix! +
+            ACTION_LINE_HOURS,
+        )
+      : 0,
   );
   const W = 320,
     H = 150,
@@ -96,6 +113,27 @@ function Cervicograph({ points, t }: { points: LcgPoint[]; t: Translate }) {
             {h}h
           </text>
         ))}
+        {active && (
+          <>
+            <line
+              x1={x(active.time)}
+              y1={y(active.cervix!)}
+              x2={x(active.time + (10 - active.cervix!) * 3_600_000)}
+              y2={y(10)}
+              className="cm-alert-line"
+            />
+            <line
+              x1={x(active.time + ACTION_LINE_HOURS * 3_600_000)}
+              y1={y(active.cervix!)}
+              x2={x(
+                active.time +
+                  (10 - active.cervix! + ACTION_LINE_HOURS) * 3_600_000,
+              )}
+              y2={y(10)}
+              className="cm-action-line"
+            />
+          </>
+        )}
         <path d={path} className="cm-line" />
         {withCx.map((p) => (
           <circle
@@ -119,7 +157,7 @@ function Cervicograph({ points, t }: { points: LcgPoint[]; t: Translate }) {
   );
 }
 
-/** The WHO Labour Care Guide for the current labour, with its alert thresholds. */
+/** The partograph for the current labour, with its alert and action lines. */
 export default function LabourCareGuideWidget({
   patientId,
   title,

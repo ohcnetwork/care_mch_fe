@@ -261,6 +261,17 @@
   stroke: var(--cm-line);
   stroke-width: 2;
 }
+.care-mch-fe .cm-alert-line,
+.care-mch-fe .cm-action-line {
+  stroke-width: 1.5;
+  stroke-dasharray: 5 3;
+}
+.care-mch-fe .cm-alert-line {
+  stroke: var(--color-amber-500, #f59e0b);
+}
+.care-mch-fe .cm-action-line {
+  stroke: var(--color-red-600, #dc2626);
+}
 .care-mch-fe .cm-point {
   fill: var(--cm-line);
 }

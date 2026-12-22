@@ -4,7 +4,7 @@ import { useLoad } from "@/hooks/useLoad";
 import { useTranslation } from "@/hooks/useTranslation";
 import { loadEntries } from "@/lib/api";
 import { formatDate, formatShort } from "@/lib/format";
-import { ANC_WEEKS, pregnancyView, type Slot } from "@/lib/pregnancy";
+import { pregnancyView, type Slot } from "@/lib/pregnancy";
 import type { PluginPatientWidgetProps } from "@/types/host";
 
 const TIMELINE_FORMS = [
@@ -39,7 +39,7 @@ function Slots({
   );
 }
 
-/** Where she is in pregnancy or after birth, against the WHO contact schedules. */
+/** Where she is in pregnancy or after birth, against the MoHFW visit schedules. */
 export default function PregnancyTimelineWidget({
   patientId,
   title,
@@ -96,9 +96,10 @@ export default function PregnancyTimelineWidget({
                   </>
                 )}
                 <Fact label={t("edd")} value={formatDate(view.edd)} />
+                <Fact label={t("pmsma_checks")} value={String(view.pmsma)} />
                 <Fact
                   label={t("anc_contacts")}
-                  value={`${view.contacts} / 8`}
+                  value={`${view.contacts} / 4`}
                 />
               </div>
               <div>
@@ -109,18 +110,13 @@ export default function PregnancyTimelineWidget({
                     · {t("anc_summary", { done, missed })}
                   </span>
                 </h4>
-                <Slots
-                  slots={view.anc}
-                  label={(s) => t("week_n", { n: s.at })}
-                />
-                <p className="cm-hint">
-                  {t("anc_hint", { weeks: ANC_WEEKS.join(", ") })}
-                </p>
+                <Slots slots={view.anc} label={(s) => s.label} />
+                <p className="cm-hint">{t("anc_hint")}</p>
               </div>
               {view.stage === "postnatal" && (
                 <div>
                   <h4 className="cm-subtitle">{t("pnc_schedule")}</h4>
-                  <Slots slots={view.pnc} label={(s) => t(`pnc_${s.at}`)} />
+                  <Slots slots={view.pnc} label={(s) => s.label} />
                   <p className="cm-hint">{t("pnc_hint")}</p>
                 </div>
               )}

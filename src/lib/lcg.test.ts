@@ -41,10 +41,19 @@ test("fetal heart, late decelerations, BP and fever alert", () => {
   assert.deepEqual(fields, ["fhr", "deceleration", "sbp", "temperature"]);
 });
 
-test("too long at one dilatation alerts at the WHO limit", () => {
-  const before = [p(0, { cervix: 7 }), p(2, { cervix: 7 })];
-  assert.equal(alertsFor(p(2.5, { cervix: 7 }), before).length, 0);
-  assert.equal(alertsFor(p(3, { cervix: 7 }), before)[0].field, "cervix");
+test("fetal heart 120 to 160 is normal on the partograph", () => {
+  assert.equal(alertsFor(p(0, { fhr: 120 }), []).length, 0);
+  assert.equal(alertsFor(p(0, { fhr: 160 }), []).length, 0);
+  assert.equal(alertsFor(p(0, { fhr: 116 }), [])[0].field, "fhr");
+});
+
+test("dilatation crosses the alert line, then the action line", () => {
+  const before = [p(0, { cervix: 4 })];
+  assert.equal(alertsFor(p(2, { cervix: 6 }), before).length, 0);
+  const alert = alertsFor(p(3, { cervix: 5 }), before)[0];
+  assert.match(alert.message, /alert line/);
+  const action = alertsFor(p(7, { cervix: 5 }), before)[0];
+  assert.match(action.message, /action line/);
 });
 
 test("the current labour starts after a gap of more than a day", () => {

@@ -1,7 +1,7 @@
 [
   {
     "name": "MCH · Antenatal care",
-    "description": "WHO 8-contact ANC model: risk screening, HRP tracking, supplements, birth preparedness.",
+    "description": "MoHFW ANC: at least 4 visits plus the PMSMA check on the 9th; PMSMA high-risk screening, DIPSI, Anaemia Mukt Bharat, birth preparedness.",
     "status": "active",
     "template": {
       "schema_version": 2,
@@ -9,7 +9,7 @@
         {
           "key": "anc_contact",
           "kind": "custom",
-          "title": "ANC contact",
+          "title": "ANC visit",
           "icon": "heart-pulse",
           "columns": [
             {
@@ -181,7 +181,7 @@
                         "precision": 1,
                         "qualified_ranges": [
                           {
-                            "title": "Pregnancy (WHO)",
+                            "title": "Pregnancy (Anaemia Mukt Bharat)",
                             "ranges": [
                               {
                                 "interpretation": {
@@ -271,13 +271,13 @@
                                   "display": "Bradycardia",
                                   "highlight": true
                                 },
-                                "max": 109
+                                "max": 119
                               },
                               {
                                 "interpretation": {
                                   "display": "Normal"
                                 },
-                                "min": 110,
+                                "min": 120,
                                 "max": 160
                               },
                               {
@@ -302,50 +302,7 @@
                         ]
                       },
                       {
-                        "label": "Fasting glucose",
-                        "codes": [
-                          {
-                            "system": "http://loinc.org",
-                            "code": "1558-6",
-                            "display": "Fasting glucose [Mass/volume] in Serum or Plasma"
-                          }
-                        ],
-                        "unit": {
-                          "system": "http://unitsofmeasure.org",
-                          "code": "mg/dL",
-                          "display": "mg/dL"
-                        },
-                        "precision": 0,
-                        "qualified_ranges": [
-                          {
-                            "ranges": [
-                              {
-                                "interpretation": {
-                                  "display": "Diabetes in pregnancy",
-                                  "highlight": true
-                                },
-                                "min": 126
-                              },
-                              {
-                                "interpretation": {
-                                  "display": "GDM range",
-                                  "highlight": true
-                                },
-                                "min": 92,
-                                "max": 125
-                              },
-                              {
-                                "interpretation": {
-                                  "display": "Normal"
-                                },
-                                "max": 91
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "label": "OGTT 2 h",
+                        "label": "DIPSI 2 h glucose",
                         "codes": [
                           {
                             "system": "http://loinc.org",
@@ -498,7 +455,7 @@
                             ],
                             "qualified_ranges": [
                               {
-                                "title": "Pregnancy (WHO)",
+                                "title": "Pregnancy (Anaemia Mukt Bharat)",
                                 "ranges": [
                                   {
                                     "interpretation": {
@@ -583,16 +540,24 @@
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "ANC contact (WHO DAK)",
+                  "title": "ANC visit (MoHFW, PMSMA)",
                   "config": {
                     "questionnaire_slug": "mch-anc-contact"
                   }
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "Lab results (Hb, glucose, HIV, syphilis)",
+                  "title": "Lab results (Hb, HIV, syphilis)",
                   "config": {
                     "questionnaire_slug": "mch-anc-labs"
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "GDM screen (DIPSI, 2 h after 75 g)",
+                  "config": {
+                    "questionnaire_slug": "mch-gdm-dipsi",
+                    "include_other_encounters": true
                   }
                 },
                 {
@@ -620,18 +585,18 @@
                 },
                 {
                   "type": "current_medications",
-                  "title": "Supplements and medicines (IFA/MMS, calcium, aspirin, deworming)",
+                  "title": "Supplements and medicines (IFA, calcium, aspirin, albendazole)",
                   "config": {
                     "sources": "both"
                   }
                 },
                 {
                   "type": "service_requests",
-                  "title": "Investigations (USG, blood group, HIV/syphilis/HBsAg, OGTT)"
+                  "title": "Investigations (USG, blood group, HIV/syphilis/HBsAg, DIPSI)"
                 },
                 {
                   "type": "recent_encounters",
-                  "title": "ANC contacts so far (target 8)",
+                  "title": "ANC visits so far (at least 4)",
                   "config": {
                     "exclude_current": true,
                     "limit": 8
@@ -891,7 +856,7 @@
                             ],
                             "qualified_ranges": [
                               {
-                                "title": "Pregnancy (WHO)",
+                                "title": "Pregnancy (Anaemia Mukt Bharat)",
                                 "ranges": [
                                   {
                                     "interpretation": {
@@ -976,7 +941,7 @@
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "All ANC contacts",
+                  "title": "All ANC visits",
                   "config": {
                     "questionnaire_slug": "mch-anc-contact",
                     "include_other_encounters": true
@@ -1007,7 +972,7 @@
                 },
                 {
                   "type": "current_medications",
-                  "title": "Supplements and medicines (IFA/MMS, calcium, aspirin, deworming)",
+                  "title": "Supplements and medicines (IFA, calcium, aspirin, albendazole)",
                   "config": {
                     "sources": "both"
                   }
@@ -1052,7 +1017,7 @@
   },
   {
     "name": "MCH · Labour and birth",
-    "description": "WHO Labour Care Guide, PPH early detection (calibrated drape) and E-MOTIVE bundle, essential newborn care.",
+    "description": "Partograph for every birth (LaQshya), PPH first response with tranexamic acid, essential newborn care and birth doses.",
     "status": "active",
     "template": {
       "schema_version": 2,
@@ -1071,7 +1036,7 @@
                 },
                 {
                   "type": "care_mch_fe.labour_care_guide",
-                  "title": "Labour Care Guide"
+                  "title": "Partograph"
                 },
                 {
                   "type": "observation_chart",
@@ -1110,13 +1075,13 @@
                                       "display": "Bradycardia",
                                       "highlight": true
                                     },
-                                    "max": 109
+                                    "max": 119
                                   },
                                   {
                                     "interpretation": {
                                       "display": "Normal"
                                     },
-                                    "min": 110,
+                                    "min": 120,
                                     "max": 160
                                   },
                                   {
@@ -1407,13 +1372,13 @@
                                   "display": "Bradycardia",
                                   "highlight": true
                                 },
-                                "max": 109
+                                "max": 119
                               },
                               {
                                 "interpretation": {
                                   "display": "Normal"
                                 },
-                                "min": 110,
+                                "min": 120,
                                 "max": 160
                               },
                               {
@@ -1501,7 +1466,7 @@
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "PPH: E-MOTIVE bundle checklist",
+                  "title": "PPH first response (MoHFW)",
                   "config": {
                     "questionnaire_slug": "mch-pph-emotive"
                   }
@@ -1565,7 +1530,7 @@
   },
   {
     "name": "MCH · Postnatal care (mother)",
-    "description": "WHO 2022 postnatal care: at least 4 contacts to 6 weeks; PPH, sepsis, hypertension, anaemia, mental health, family planning.",
+    "description": "MoHFW postnatal visits (day 1, 3, 7, 42) and ASHA HBNC visits (14, 21, 28); PPH, sepsis, hypertension, anaemia, EPDS with Tele MANAS, family planning.",
     "status": "active",
     "template": {
       "schema_version": 2,
@@ -1573,7 +1538,7 @@
         {
           "key": "pnc",
           "kind": "custom",
-          "title": "Postnatal contact",
+          "title": "Postnatal visit",
           "icon": "heart-handshake",
           "columns": [
             {
@@ -1811,7 +1776,7 @@
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "Postnatal contact: mother (bleeding, involution, perineum, breasts)",
+                  "title": "Postnatal visit: mother (bleeding, involution, perineum, breasts)",
                   "config": {
                     "questionnaire_slug": "mch-pnc-mother"
                   }
@@ -1855,7 +1820,7 @@
                 },
                 {
                   "type": "recent_encounters",
-                  "title": "Postnatal contacts (24 h, 48–72 h, 7–14 d, 6 wk)",
+                  "title": "Postnatal visits (day 1, 3, 7, 14, 21, 28, 42)",
                   "config": {
                     "exclude_current": true,
                     "limit": 6
@@ -1909,7 +1874,7 @@
   },
   {
     "name": "MCH · Newborn and KMC",
-    "description": "Postnatal newborn contacts, possible serious bacterial infection (PSBI) signs, jaundice, immediate KMC for preterm/LBW (WHO 2022).",
+    "description": "HBNC newborn visits, PSBI danger signs (MoHFW), jaundice, KMC and SNCU referral for low birth weight and preterm babies.",
     "status": "active",
     "template": {
       "schema_version": 2,
@@ -1917,7 +1882,7 @@
         {
           "key": "newborn",
           "kind": "custom",
-          "title": "Newborn contact",
+          "title": "Newborn visit",
           "icon": "baby",
           "columns": [
             {
@@ -2253,7 +2218,7 @@
                 },
                 {
                   "type": "recent_encounters",
-                  "title": "Newborn contacts",
+                  "title": "Newborn visits (HBNC)",
                   "config": {
                     "exclude_current": true,
                     "limit": 6
@@ -2261,7 +2226,7 @@
                 },
                 {
                   "type": "current_medications",
-                  "title": "Vitamin K, antibiotics, supplements"
+                  "title": "Vitamin K, birth doses (BCG, OPV-0, Hep B), antibiotics"
                 },
                 {
                   "type": "referrals",
@@ -2432,7 +2397,7 @@
   },
   {
     "name": "MCH · Well child (0–5 years)",
-    "description": "Growth on WHO curves, wasting/MUAC, development (GSED), feeding, immunization, IMNCI sick-child pathway.",
+    "description": "Growth on WHO standards (IAP), MUAC and CMAM 2023, RBSK developmental screen, HBYC visits, UIP immunization, IMNCI sick-child pathway.",
     "status": "active",
     "template": {
       "schema_version": 2,
@@ -2532,7 +2497,7 @@
                         "precision": 1,
                         "qualified_ranges": [
                           {
-                            "title": "6–59 months (WHO 2023)",
+                            "title": "6–59 months (CMAM 2023)",
                             "conditions": [
                               {
                                 "metric": "patient_age",
@@ -2766,9 +2731,9 @@
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "Developmental milestones (GSED short form)",
+                  "title": "Developmental screen (RBSK, refer to DEIC)",
                   "config": {
-                    "questionnaire_slug": "mch-development-gsed"
+                    "questionnaire_slug": "mch-development-screen"
                   }
                 },
                 {
@@ -2913,7 +2878,7 @@
                         "precision": 1,
                         "qualified_ranges": [
                           {
-                            "title": "6–59 months (WHO 2023)",
+                            "title": "6–59 months (CMAM 2023)",
                             "conditions": [
                               {
                                 "metric": "patient_age",
@@ -3233,7 +3198,7 @@
                         "precision": 1,
                         "qualified_ranges": [
                           {
-                            "title": "6–59 months (WHO 2023)",
+                            "title": "6–59 months (CMAM 2023)",
                             "conditions": [
                               {
                                 "metric": "patient_age",
@@ -3328,7 +3293,7 @@
                   "type": "questionnaire_responses",
                   "title": "Development over time",
                   "config": {
-                    "questionnaire_slug": "mch-development-gsed",
+                    "questionnaire_slug": "mch-development-screen",
                     "include_other_encounters": true
                   }
                 }

@@ -7,7 +7,7 @@ import type { GroupBuilderProps, GroupInputProps } from "@/types/host";
 import { FieldInput, FixedSchemaBuilder } from "./fields";
 import { numberOf, setField, textOf, valueOf } from "./values";
 
-/** The guide's sections, in the order of the WHO form. */
+/** The chart's sections, in a fixed order. */
 const SECTIONS: [string, string[]][] = [
   ["lcg_section_time", ["lcg_time"]],
   [
@@ -37,7 +37,7 @@ const SECTIONS: [string, string[]][] = [
   ["lcg_section_decision", ["assessment", "plan"]],
 ];
 
-/** One Labour Care Guide time point, with the guide's alerts as you type. */
+/** One partograph time point, with its alerts as you type. */
 export function LabourCareGuideGroup({
   fields,
   onChange,

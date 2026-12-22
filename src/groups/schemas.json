@@ -295,10 +295,13 @@
           "value": "Normal progress"
         },
         {
-          "value": "Alert: needs action"
+          "value": "Crossed alert line"
         },
         {
-          "value": "Referral"
+          "value": "Crossed action line"
+        },
+        {
+          "value": "Refer to FRU"
         }
       ]
     },
