@@ -24,6 +24,37 @@ const noConfig = {
 const manifest: PluginManifest = {
   plugin: NAMESPACE,
   encounterWidgets: {
+    visit_plan: {
+      component: lazy(() => import("./components/VisitPlanWidget")),
+      title: label("visit_title"),
+      description: label("visit_description"),
+      supportsPatientHistory: true,
+      configSchema: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          visit: {
+            type: "string",
+            title: label("config_visit"),
+            enum: [
+              "anc",
+              "labour",
+              "birth",
+              "pnc",
+              "newborn",
+              "kmc",
+              "well_child",
+              "sick_child",
+              "nutrition",
+            ],
+          },
+          return_page: {
+            type: "string",
+            title: label("config_return_page"),
+          },
+        },
+      },
+    },
     pregnancy_timeline: {
       component: lazy(() => import("./components/PregnancyTimelineWidget")),
       title: label("timeline_title"),

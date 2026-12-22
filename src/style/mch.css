@@ -385,3 +385,70 @@
   padding: 6px 10px;
   font-size: 13px;
 }
+
+.care-mch-fe .cm-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--cm-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.care-mch-fe .cm-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--cm-border);
+}
+.care-mch-fe .cm-step:first-child {
+  border-top: 0;
+}
+.care-mch-fe .cm-step-mark {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--cm-border);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+.care-mch-fe .cm-step-done .cm-step-mark {
+  background: var(--cm-primary);
+  border-color: var(--cm-primary);
+  color: var(--cm-primary-text);
+}
+.care-mch-fe .cm-step-recorded .cm-step-mark {
+  color: var(--cm-primary);
+  border-color: var(--cm-primary);
+}
+.care-mch-fe .cm-step-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.care-mch-fe .cm-step-label {
+  font-weight: 600;
+}
+.care-mch-fe .cm-step-meta {
+  color: var(--cm-muted);
+  font-size: 12px;
+}
+.care-mch-fe .cm-step-due {
+  color: var(--cm-warn);
+  font-weight: 600;
+}
+.care-mch-fe .cm-step .cm-button {
+  flex: none;
+  text-decoration: none;
+}
+.care-mch-fe .cm-next {
+  background: var(--cm-ok-bg);
+  color: var(--cm-ok-text);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 500;
+}

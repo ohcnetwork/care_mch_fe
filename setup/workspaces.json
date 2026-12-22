@@ -16,7 +16,11 @@
               "span": 8,
               "widgets": [
                 {
-                  "type": "quick_actions"
+                  "type": "care_mch_fe.visit_plan",
+                  "config": {
+                    "visit": "anc",
+                    "return_page": "anc_contact"
+                  }
                 },
                 {
                   "type": "care_mch_fe.pregnancy_timeline",
@@ -540,16 +544,20 @@
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "ANC visit (MoHFW, PMSMA)",
+                  "title": "ANC visits (latest 2)",
                   "config": {
-                    "questionnaire_slug": "mch-anc-contact"
+                    "questionnaire_slug": "mch-anc-contact",
+                    "include_other_encounters": true,
+                    "limit": 2
                   }
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "Lab results (Hb, HIV, syphilis)",
+                  "title": "Lab results (latest 2)",
                   "config": {
-                    "questionnaire_slug": "mch-anc-labs"
+                    "questionnaire_slug": "mch-anc-labs",
+                    "include_other_encounters": true,
+                    "limit": 2
                   }
                 },
                 {
@@ -557,15 +565,8 @@
                   "title": "GDM screen (DIPSI, 2 h after 75 g)",
                   "config": {
                     "questionnaire_slug": "mch-gdm-dipsi",
-                    "include_other_encounters": true
-                  }
-                },
-                {
-                  "type": "questionnaire_responses",
-                  "title": "High-risk pregnancy screen",
-                  "config": {
-                    "questionnaire_slug": "mch-anc-hrp-screen",
-                    "include_other_encounters": true
+                    "include_other_encounters": true,
+                    "limit": 2
                   }
                 }
               ]
@@ -581,36 +582,38 @@
                   }
                 },
                 {
-                  "type": "encounter_summary"
-                },
-                {
                   "type": "current_medications",
-                  "title": "Supplements and medicines (IFA, calcium, aspirin, albendazole)",
+                  "title": "IFA, calcium, aspirin, albendazole",
                   "config": {
                     "sources": "both"
                   }
                 },
                 {
-                  "type": "service_requests",
-                  "title": "Investigations (USG, blood group, HIV/syphilis/HBsAg, DIPSI)"
+                  "type": "questionnaire_responses",
+                  "title": "High-risk screen (PMSMA)",
+                  "config": {
+                    "questionnaire_slug": "mch-anc-hrp-screen",
+                    "include_other_encounters": true,
+                    "limit": 1
+                  }
                 },
                 {
-                  "type": "recent_encounters",
-                  "title": "ANC visits so far (at least 4)",
-                  "config": {
-                    "exclude_current": true,
-                    "limit": 8
-                  }
+                  "type": "service_requests",
+                  "title": "Investigations (USG, blood group, HIV/syphilis/HBsAg)"
                 },
                 {
                   "type": "referrals"
                 },
                 {
-                  "type": "allergies"
+                  "type": "recent_encounters",
+                  "title": "Previous ANC visits",
+                  "config": {
+                    "exclude_current": true,
+                    "limit": 4
+                  }
                 },
                 {
-                  "type": "diagnosis",
-                  "title": "Pregnancy conditions"
+                  "type": "quick_actions"
                 }
               ]
             }
@@ -627,18 +630,29 @@
               "widgets": [
                 {
                   "type": "questionnaire_responses",
-                  "title": "Pregnancy registration (LMP, EDD, obstetric history)",
+                  "title": "Pregnancy registration (LMP, EDD, G/P/A/L)",
                   "config": {
                     "questionnaire_slug": "mch-anc-registration",
-                    "include_other_encounters": true
+                    "include_other_encounters": true,
+                    "limit": 1
                   }
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "Previous pregnancies (G/P/A/L, past C-section, PPH, stillbirth)",
+                  "title": "Previous pregnancies",
                   "config": {
                     "questionnaire_slug": "mch-obstetric-history",
-                    "include_other_encounters": true
+                    "include_other_encounters": true,
+                    "limit": 1
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "High-risk screen (PMSMA)",
+                  "config": {
+                    "questionnaire_slug": "mch-anc-hrp-screen",
+                    "include_other_encounters": true,
+                    "limit": 1
                   }
                 }
               ]
@@ -654,8 +668,8 @@
                   }
                 },
                 {
-                  "type": "care_team",
-                  "title": "Continuity team (ASHA / ANM / MO / OBG)"
+                  "type": "care_mch_fe.pregnancy_timeline",
+                  "title": "Pregnancy timeline"
                 }
               ]
             }
@@ -675,14 +689,17 @@
                   "title": "Birth preparedness and complication readiness",
                   "config": {
                     "questionnaire_slug": "mch-birth-plan",
-                    "include_other_encounters": true
+                    "include_other_encounters": true,
+                    "limit": 1
                   }
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "Counselling: nutrition, danger signs, family planning, breastfeeding",
+                  "title": "Counselling and supplements (latest 3)",
                   "config": {
-                    "questionnaire_slug": "mch-anc-counselling"
+                    "questionnaire_slug": "mch-anc-counselling",
+                    "include_other_encounters": true,
+                    "limit": 3
                   }
                 }
               ]
@@ -691,11 +708,21 @@
               "span": 4,
               "widgets": [
                 {
-                  "type": "referrals",
-                  "title": "Planned facility / referral"
+                  "type": "detected_issues",
+                  "title": "Detected issues",
+                  "config": {
+                    "limit": 5
+                  }
                 },
                 {
-                  "type": "care_team"
+                  "type": "current_medications",
+                  "title": "IFA, calcium, aspirin, albendazole",
+                  "config": {
+                    "sources": "both"
+                  }
+                },
+                {
+                  "type": "referrals"
                 }
               ]
             }
@@ -944,7 +971,8 @@
                   "title": "All ANC visits",
                   "config": {
                     "questionnaire_slug": "mch-anc-contact",
-                    "include_other_encounters": true
+                    "include_other_encounters": true,
+                    "limit": 8
                   }
                 }
               ]
@@ -964,25 +992,19 @@
                   "title": "Mother and baby"
                 },
                 {
-                  "type": "recent_encounters",
-                  "title": "Contacts",
-                  "config": {
-                    "limit": 20
-                  }
-                },
-                {
                   "type": "current_medications",
-                  "title": "Supplements and medicines (IFA, calcium, aspirin, albendazole)",
+                  "title": "Supplements and medicines",
                   "config": {
                     "sources": "both"
                   }
                 },
                 {
-                  "type": "diagnosis",
-                  "title": "Conditions"
-                },
-                {
-                  "type": "allergies"
+                  "type": "recent_encounters",
+                  "title": "Visits",
+                  "config": {
+                    "exclude_current": true,
+                    "limit": 6
+                  }
                 }
               ]
             }
@@ -1031,9 +1053,6 @@
             {
               "span": 8,
               "widgets": [
-                {
-                  "type": "quick_actions"
-                },
                 {
                   "type": "care_mch_fe.labour_care_guide",
                   "title": "Partograph"
@@ -1399,7 +1418,8 @@
                   "type": "questionnaire_responses",
                   "title": "Supportive care (companion, mobility, pain relief, fluids)",
                   "config": {
-                    "questionnaire_slug": "mch-labour-supportive-care"
+                    "questionnaire_slug": "mch-labour-supportive-care",
+                    "limit": 1
                   }
                 }
               ]
@@ -1415,7 +1435,11 @@
                   }
                 },
                 {
-                  "type": "encounter_summary"
+                  "type": "care_mch_fe.visit_plan",
+                  "config": {
+                    "visit": "labour",
+                    "return_page": "labour"
+                  }
                 },
                 {
                   "type": "care_mch_fe.pregnancy_timeline",
@@ -1423,26 +1447,22 @@
                 },
                 {
                   "type": "current_medications",
-                  "title": "Uterotonics and labour medicines"
-                },
-                {
-                  "type": "care_team",
-                  "title": "Birth team"
-                },
-                {
-                  "type": "locations"
-                },
-                {
-                  "type": "referrals"
+                  "title": "Uterotonics and labour medicines",
+                  "config": {
+                    "sources": "both"
+                  }
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "ANC summary",
+                  "title": "Last ANC visit",
                   "config": {
                     "questionnaire_slug": "mch-anc-contact",
                     "include_other_encounters": true,
                     "limit": 1
                   }
+                },
+                {
+                  "type": "quick_actions"
                 }
               ]
             }
@@ -1458,24 +1478,37 @@
               "span": 8,
               "widgets": [
                 {
-                  "type": "questionnaire_responses",
-                  "title": "Birth record (mode, time, AMTSL, cord clamping)",
+                  "type": "care_mch_fe.visit_plan",
                   "config": {
-                    "questionnaire_slug": "mch-birth-record"
+                    "visit": "birth",
+                    "return_page": "birth"
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Birth record (mode, time, third stage, cord clamping)",
+                  "config": {
+                    "questionnaire_slug": "mch-birth-record",
+                    "include_other_encounters": true,
+                    "limit": 1
                   }
                 },
                 {
                   "type": "questionnaire_responses",
                   "title": "PPH first response (MoHFW)",
                   "config": {
-                    "questionnaire_slug": "mch-pph-emotive"
+                    "questionnaire_slug": "mch-pph-emotive",
+                    "include_other_encounters": true,
+                    "limit": 1
                   }
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "Essential newborn care (skin-to-skin, breastfeeding within 1 h, vitamin K)",
+                  "title": "Essential newborn care and birth doses",
                   "config": {
-                    "questionnaire_slug": "mch-essential-newborn-care"
+                    "questionnaire_slug": "mch-essential-newborn-care",
+                    "include_other_encounters": true,
+                    "limit": 1
                   }
                 }
               ]
@@ -1495,11 +1528,15 @@
                   "title": "Mother and baby"
                 },
                 {
-                  "type": "service_requests",
-                  "title": "Blood, labs"
+                  "type": "current_medications",
+                  "title": "Uterotonics and medicines",
+                  "config": {
+                    "sources": "both"
+                  }
                 },
                 {
-                  "type": "encounter_actions"
+                  "type": "service_requests",
+                  "title": "Blood and labs"
                 }
               ]
             }
@@ -1545,7 +1582,15 @@
               "span": 8,
               "widgets": [
                 {
-                  "type": "quick_actions"
+                  "type": "care_mch_fe.visit_plan",
+                  "config": {
+                    "visit": "pnc",
+                    "return_page": "pnc"
+                  }
+                },
+                {
+                  "type": "care_mch_fe.pregnancy_timeline",
+                  "title": "Pregnancy timeline"
                 },
                 {
                   "type": "vitals",
@@ -1776,23 +1821,29 @@
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "Postnatal visit: mother (bleeding, involution, perineum, breasts)",
+                  "title": "Postnatal visits (latest 2)",
                   "config": {
-                    "questionnaire_slug": "mch-pnc-mother"
+                    "questionnaire_slug": "mch-pnc-mother",
+                    "include_other_encounters": true,
+                    "limit": 2
                   }
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "Mental health screen (EPDS / PHQ-9)",
+                  "title": "Depression screen (EPDS)",
                   "config": {
-                    "questionnaire_slug": "mch-pnc-mental-health"
+                    "questionnaire_slug": "mch-pnc-mental-health",
+                    "include_other_encounters": true,
+                    "limit": 1
                   }
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "Family planning counselling and method",
+                  "title": "Family planning",
                   "config": {
-                    "questionnaire_slug": "mch-family-planning"
+                    "questionnaire_slug": "mch-family-planning",
+                    "include_other_encounters": true,
+                    "limit": 1
                   }
                 }
               ]
@@ -1808,42 +1859,26 @@
                   }
                 },
                 {
-                  "type": "encounter_summary"
-                },
-                {
                   "type": "care_mch_fe.mother_baby",
                   "title": "Mother and baby"
                 },
                 {
-                  "type": "care_mch_fe.pregnancy_timeline",
-                  "title": "Pregnancy timeline"
+                  "type": "current_medications",
+                  "title": "IFA, calcium, contraception",
+                  "config": {
+                    "sources": "both"
+                  }
                 },
                 {
                   "type": "recent_encounters",
-                  "title": "Postnatal visits (day 1, 3, 7, 14, 21, 28, 42)",
+                  "title": "Previous visits",
                   "config": {
                     "exclude_current": true,
-                    "limit": 6
+                    "limit": 4
                   }
                 },
                 {
-                  "type": "current_medications",
-                  "title": "IFA, calcium, contraception"
-                },
-                {
-                  "type": "questionnaire_responses",
-                  "title": "Birth record",
-                  "config": {
-                    "questionnaire_slug": "mch-birth-record",
-                    "include_other_encounters": true,
-                    "limit": 1
-                  }
-                },
-                {
-                  "type": "referrals"
-                },
-                {
-                  "type": "diagnosis"
+                  "type": "quick_actions"
                 }
               ]
             }
@@ -1889,7 +1924,11 @@
               "span": 8,
               "widgets": [
                 {
-                  "type": "quick_actions"
+                  "type": "care_mch_fe.visit_plan",
+                  "config": {
+                    "visit": "newborn",
+                    "return_page": "newborn"
+                  }
                 },
                 {
                   "type": "vitals",
@@ -2178,23 +2217,20 @@
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "Newborn check: danger signs (PSBI), cord, eyes, skin, jaundice",
+                  "title": "Newborn checks (latest 2)",
                   "config": {
-                    "questionnaire_slug": "mch-newborn-check"
-                  }
-                },
-                {
-                  "type": "questionnaire_responses",
-                  "title": "Growth measurements",
-                  "config": {
-                    "questionnaire_slug": "mch-growth-measurements"
+                    "questionnaire_slug": "mch-newborn-check",
+                    "include_other_encounters": true,
+                    "limit": 2
                   }
                 },
                 {
                   "type": "questionnaire_responses",
                   "title": "Breastfeeding assessment",
                   "config": {
-                    "questionnaire_slug": "mch-breastfeeding-assessment"
+                    "questionnaire_slug": "mch-breastfeeding-assessment",
+                    "include_other_encounters": true,
+                    "limit": 1
                   }
                 }
               ]
@@ -2210,30 +2246,30 @@
                   }
                 },
                 {
-                  "type": "encounter_summary"
-                },
-                {
                   "type": "care_mch_fe.mother_baby",
                   "title": "Mother and baby"
                 },
                 {
-                  "type": "recent_encounters",
-                  "title": "Newborn visits (HBNC)",
-                  "config": {
-                    "exclude_current": true,
-                    "limit": 6
-                  }
-                },
-                {
                   "type": "current_medications",
-                  "title": "Vitamin K, birth doses (BCG, OPV-0, Hep B), antibiotics"
+                  "title": "Vitamin K, birth doses, antibiotics",
+                  "config": {
+                    "sources": "both"
+                  }
                 },
                 {
                   "type": "referrals",
                   "title": "SNCU / NBSU referral"
                 },
                 {
-                  "type": "diagnosis"
+                  "type": "recent_encounters",
+                  "title": "Previous visits",
+                  "config": {
+                    "exclude_current": true,
+                    "limit": 4
+                  }
+                },
+                {
+                  "type": "quick_actions"
                 }
               ]
             }
@@ -2249,11 +2285,10 @@
               "span": 8,
               "widgets": [
                 {
-                  "type": "questionnaire_responses",
-                  "title": "KMC session log (hours skin-to-skin, feeds)",
+                  "type": "care_mch_fe.visit_plan",
                   "config": {
-                    "questionnaire_slug": "mch-kmc-log",
-                    "include_other_encounters": true
+                    "visit": "kmc",
+                    "return_page": "kmc"
                   }
                 },
                 {
@@ -2344,6 +2379,15 @@
                       }
                     ]
                   }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "KMC log (latest 4 days)",
+                  "config": {
+                    "questionnaire_slug": "mch-kmc-log",
+                    "include_other_encounters": true,
+                    "limit": 4
+                  }
                 }
               ]
             },
@@ -2358,11 +2402,17 @@
                   }
                 },
                 {
-                  "type": "care_team",
-                  "title": "KMC providers (mother, father, family)"
+                  "type": "care_mch_fe.mother_baby",
+                  "title": "Mother and baby"
                 },
                 {
-                  "type": "locations"
+                  "type": "questionnaire_responses",
+                  "title": "Latest newborn check",
+                  "config": {
+                    "questionnaire_slug": "mch-newborn-check",
+                    "include_other_encounters": true,
+                    "limit": 1
+                  }
                 }
               ]
             }
@@ -2411,6 +2461,13 @@
             {
               "span": 8,
               "widgets": [
+                {
+                  "type": "care_mch_fe.visit_plan",
+                  "config": {
+                    "visit": "well_child",
+                    "return_page": "well_baby"
+                  }
+                },
                 {
                   "type": "care_growth_fe.growth_chart",
                   "title": "Growth charts",
@@ -2724,23 +2781,20 @@
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "Growth measurements",
-                  "config": {
-                    "questionnaire_slug": "mch-growth-measurements"
-                  }
-                },
-                {
-                  "type": "questionnaire_responses",
                   "title": "Developmental screen (RBSK, refer to DEIC)",
                   "config": {
-                    "questionnaire_slug": "mch-development-screen"
+                    "questionnaire_slug": "mch-development-screen",
+                    "include_other_encounters": true,
+                    "limit": 1
                   }
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "Feeding and nutrition counselling",
+                  "title": "Feeding and nutrition",
                   "config": {
-                    "questionnaire_slug": "mch-child-feeding"
+                    "questionnaire_slug": "mch-child-feeding",
+                    "include_other_encounters": true,
+                    "limit": 1
                   }
                 }
               ]
@@ -2761,7 +2815,7 @@
                 },
                 {
                   "type": "current_medications",
-                  "title": "Supplements (vitamin D/A, iron, ORS-zinc, deworming)",
+                  "title": "Vitamin D, IFA syrup, vitamin A, albendazole",
                   "config": {
                     "sources": "both"
                   }
@@ -2770,15 +2824,12 @@
                   "type": "recent_encounters",
                   "title": "Visits",
                   "config": {
-                    "limit": 10
+                    "exclude_current": true,
+                    "limit": 6
                   }
                 },
                 {
-                  "type": "allergies"
-                },
-                {
-                  "type": "diagnosis",
-                  "title": "Problems"
+                  "type": "quick_actions"
                 }
               ]
             }
@@ -2794,13 +2845,19 @@
               "span": 8,
               "widgets": [
                 {
-                  "type": "quick_actions"
+                  "type": "care_mch_fe.visit_plan",
+                  "config": {
+                    "visit": "sick_child",
+                    "return_page": "sick_child"
+                  }
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "IMNCI assessment: general danger signs, cough, diarrhoea, fever, malnutrition",
+                  "title": "IMNCI assessment (latest 2)",
                   "config": {
-                    "questionnaire_slug": "mch-imnci-assessment"
+                    "questionnaire_slug": "mch-imnci-assessment",
+                    "include_other_encounters": true,
+                    "limit": 2
                   }
                 },
                 {
@@ -3116,15 +3173,24 @@
                   }
                 },
                 {
-                  "type": "current_medications",
-                  "title": "Treatment (ORS-zinc, amoxicillin, antimalarial)"
+                  "type": "care_mch_fe.mother_baby",
+                  "title": "Mother and baby"
                 },
                 {
-                  "type": "referrals",
-                  "title": "Urgent referral"
+                  "type": "current_medications",
+                  "title": "Medicines",
+                  "config": {
+                    "sources": "both"
+                  }
+                },
+                {
+                  "type": "referrals"
                 },
                 {
                   "type": "service_requests"
+                },
+                {
+                  "type": "quick_actions"
                 }
               ]
             }
@@ -3140,6 +3206,13 @@
               "span": 8,
               "widgets": [
                 {
+                  "type": "care_mch_fe.visit_plan",
+                  "config": {
+                    "visit": "nutrition",
+                    "return_page": "nutrition"
+                  }
+                },
+                {
                   "type": "care_growth_fe.growth_chart",
                   "title": "Weight and BMI",
                   "config": {
@@ -3151,17 +3224,20 @@
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "Wasting / nutritional oedema assessment and appetite test",
+                  "title": "Wasting assessment and appetite test (latest 2)",
                   "config": {
-                    "questionnaire_slug": "mch-wasting-assessment"
+                    "questionnaire_slug": "mch-wasting-assessment",
+                    "include_other_encounters": true,
+                    "limit": 2
                   }
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "Outpatient therapeutic feeding follow-up",
+                  "title": "CMAM follow-up (latest 3)",
                   "config": {
                     "questionnaire_slug": "mch-otp-followup",
-                    "include_other_encounters": true
+                    "include_other_encounters": true,
+                    "limit": 3
                   }
                 }
               ]
@@ -3240,8 +3316,12 @@
                   }
                 },
                 {
+                  "type": "care_mch_fe.mother_baby",
+                  "title": "Mother and baby"
+                },
+                {
                   "type": "current_medications",
-                  "title": "Supplements (vitamin D/A, iron, ORS-zinc, deworming)",
+                  "title": "Therapeutic food and medicines",
                   "config": {
                     "sources": "both"
                   }
@@ -3291,10 +3371,20 @@
                 },
                 {
                   "type": "questionnaire_responses",
-                  "title": "Development over time",
+                  "title": "Developmental screens",
                   "config": {
                     "questionnaire_slug": "mch-development-screen",
-                    "include_other_encounters": true
+                    "include_other_encounters": true,
+                    "limit": 3
+                  }
+                },
+                {
+                  "type": "questionnaire_responses",
+                  "title": "Feeding",
+                  "config": {
+                    "questionnaire_slug": "mch-child-feeding",
+                    "include_other_encounters": true,
+                    "limit": 2
                   }
                 }
               ]
@@ -3314,24 +3404,19 @@
                   "title": "Mother and baby"
                 },
                 {
-                  "type": "recent_encounters",
-                  "title": "Visits",
-                  "config": {
-                    "limit": 20
-                  }
-                },
-                {
                   "type": "current_medications",
-                  "title": "Supplements (vitamin D/A, iron, ORS-zinc, deworming)",
+                  "title": "Medicines and supplements",
                   "config": {
                     "sources": "both"
                   }
                 },
                 {
-                  "type": "diagnosis"
-                },
-                {
-                  "type": "allergies"
+                  "type": "recent_encounters",
+                  "title": "Visits",
+                  "config": {
+                    "exclude_current": true,
+                    "limit": 8
+                  }
                 }
               ]
             }
